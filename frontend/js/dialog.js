@@ -63,7 +63,7 @@ export function init(settings) {
   on('ui:destination', ({ candidate }) => { offer(null); startRoute(candidate, s.settings.lang); });
   on('ui:pick', ({ index }) => {
     const c = s.candidates?.[index];
-    if (c) { offer(null); startRoute(c, s.convLang || s.settings.lang); }
+    if (c) { offer(null); act({ type: 'start_route', destination: c }, s.convLang || s.settings.lang); }
   });
   on('ui:cancel', () => {
     if (s.phase === 'NAVIGATING' || s.phase === 'ARRIVED') return act({ type: 'stop_route' });

@@ -56,8 +56,8 @@ function bounds() {
 
 const pad = () => {
   const h = map.getContainer().clientHeight, w = map.getContainer().clientWidth;
-  // keep the route clear of the search bar on top and the control rail on the right
-  return { top: Math.min(110, h * 0.2), bottom: Math.min(48, h * 0.1), left: Math.min(40, w * 0.1), right: Math.min(84, w * 0.2) };
+  // keep the route clear of the search bar on top, the recenter pill below and the rail on the right
+  return { top: Math.min(110, h * 0.2), bottom: Math.min(96, h * 0.16), left: Math.min(40, w * 0.1), right: Math.min(84, w * 0.2) };
 };
 
 export function setRoute(geometry) {
