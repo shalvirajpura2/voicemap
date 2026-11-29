@@ -43,7 +43,7 @@ Open the printed `https://…trycloudflare.com` URL on the phone and tap **Start
 
 ```bash
 cd backend && pytest
-node --test frontend/js/tests
+node --test "frontend/js/tests/*.test.js"
 ```
 
 ## Architecture
