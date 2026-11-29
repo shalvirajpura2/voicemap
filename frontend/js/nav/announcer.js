@@ -15,13 +15,28 @@ export function thresholds(speed, mode = 'car') {
   return { prepare: clamp(v * 25, 200, 800), approach: clamp(v * 8, 60, 200), gap: 40, bridge: clamp(v * 15, 150, 400) };
 }
 
-const round = (m) => (m < 100 ? Math.max(10, Math.round(m / 10) * 10) : Math.round(m / 50) * 50);
-const LEAD_DIST = /^(\D{0,10}?)(\d+)(\s*(?:metres|meters|metre|meter|मीटर|મીટર|m(?![a-z])))/u;
+// port of instructions.distance_words (agent B), so live lines match the route-time ones
+const UNITS = { en: ['metres', 'kilometre', 'kilometres'], hi: ['मीटर', 'किलोमीटर', 'किलोमीटर'], gu: ['મીટર', 'કિલોમીટર', 'કિલોમીટર'] };
+const KM_WORDS = { hi: { 1.5: 'डेढ़', 2.5: 'ढाई' }, gu: { 1.5: 'દોઢ', 2.5: 'અઢી' } };
+const halfUp = (x, to) => Math.floor(x / to + 0.5) * to;
 
-// "In 300 metres, ..." was rendered at route time; say the distance we actually have left
-export function liveDistance(text, d) {
-  if (!text || d >= 1000) return text;
-  return text.replace(LEAD_DIST, (_, pre, _n, unit) => `${pre}${round(d)}${unit}`);
+export function distanceWords(m, lang = 'en') {
+  const [metres, km1, kms] = UNITS[lang] || UNITS.en;
+  m = Math.max(Number(m) || 0, 0);
+  const n = m < 100 ? halfUp(m, 10) : halfUp(m, 50);
+  if (n < 1000) return `${Math.max(n, 10)} ${metres}`;
+  const km = halfUp(m, 100) / 1000;
+  const word = KM_WORDS[lang]?.[km];
+  if (word) return `${word} ${kms}`;
+  return `${km} ${km === 1 ? km1 : kms}`;
+}
+
+const LEAD_DIST = /^(In\s+)?(?:\d+(?:\.\d+)?|डेढ़|ढाई|દોઢ|અઢી)\s*(?:metres|meters|kilometres|kilometre|km|मीटर|किलोमीटर|મીટર|કિલોમીટર)/u;
+
+// prepare lines start with the distance rendered at route time; say what's actually left
+export function liveDistance(text, d, lang = 'en') {
+  if (!text) return text;
+  return text.replace(LEAD_DIST, (_, pre = '') => `${pre}${distanceWords(d, lang)}`);
 }
 
 /** @returns {{key:string, text:string, priority:number}[]} */
@@ -42,7 +57,7 @@ export function decide(progress, route, { mode = 'car', verbosity = 'normal', an
     } else if (d <= th.approach) {
       if (step.type !== 'arrive') fire(`${i}:approach`, plain || step.text.approach, P.URGENT); // navigator owns arrival
     } else if (!quiet && d <= th.prepare && d > th.approach + th.gap) {
-      fire(`${i}:prepare`, plain || liveDistance(step.text.prepare, d), P.NORMAL);
+      fire(`${i}:prepare`, plain || liveDistance(step.text.prepare, d, lang), P.NORMAL);
     }
 
     const prev = route.steps[i - 1];

@@ -1,7 +1,7 @@
 // node --test frontend/js/tests  (PLAN.md §10). Owner: agent E.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { decide, liveDistance } from '../nav/announcer.js';
+import { decide, liveDistance, distanceWords } from '../nav/announcer.js';
 import { snap } from '../nav/progress.js';
 import { lineRoute, straight } from './helpers.js';
 
@@ -86,8 +86,21 @@ test('weak gps drops the landmark line for the plain one', () => {
   assert.equal(decide(progress, route, { announced: new Set() })[0].text, 'Turn left');
 });
 
-test('live distance only touches a leading metre count', () => {
+test('live distance swaps only the leading distance, in each language', () => {
   assert.equal(liveDistance('In 300 metres, turn left.', 236), 'In 250 metres, turn left.');
-  assert.equal(liveDistance('300 मीटर बाद, बाएँ मुड़िए।', 74), '70 मीटर बाद, बाएँ मुड़िए।');
+  assert.equal(liveDistance('300 मीटर बाद, बाएँ मुड़िए।', 74, 'hi'), '70 मीटर बाद, बाएँ मुड़िए।');
+  assert.equal(liveDistance('1.2 કિલોમીટર પછી, ડાબે વળો.', 640, 'gu'), '650 મીટર પછી, ડાબે વળો.');
+  assert.equal(liveDistance('In 1.2 kilometres, keep left.', 1460), 'In 1.5 kilometres, keep left.');
+  assert.equal(liveDistance('डेढ़ किलोमीटर बाद, बाएँ', 800, 'hi'), '800 मीटर बाद, बाएँ');
   assert.equal(liveDistance('Turn left after the 2nd signal.', 200), 'Turn left after the 2nd signal.');
+});
+
+test('distanceWords matches the backend rounding', () => {
+  assert.equal(distanceWords(44, 'en'), '40 metres');
+  assert.equal(distanceWords(45, 'en'), '50 metres');
+  assert.equal(distanceWords(3, 'en'), '10 metres');
+  assert.equal(distanceWords(975, 'en'), '1 kilometre');
+  assert.equal(distanceWords(1500, 'hi'), 'डेढ़ किलोमीटर');
+  assert.equal(distanceWords(2480, 'gu'), 'અઢી કિલોમીટર');
+  assert.equal(distanceWords(3210, 'en'), '3.2 kilometres');
 });
