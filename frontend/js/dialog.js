@@ -22,9 +22,26 @@ function setPhase(p) {
 }
 
 function say(text, lang, priority = speaker.PRIORITY.NORMAL) {
-  if (!text) return;
-  if (s.phase !== 'NAVIGATING') hud.instruction(text, '', '💬');
-  speaker.say(text, { lang: lang || s.settings.lang, priority });
+  if (!text) return null;
+  return speaker.say(text, { lang: lang || s.settings.lang, priority });
+}
+
+function setVoice(muted) {
+  speaker.setMuted(muted);
+  emit('voice', { muted });
+}
+
+// let chiku finish its "okay, i'll be quiet" before going silent
+function muteAfter(id) {
+  if (!id) return setVoice(true);
+  const done = () => { off(); clearTimeout(timer); setVoice(true); };
+  const off = on('speak:end', (e) => { if (e.id === id) done(); });
+  const timer = setTimeout(done, 8000);
+}
+
+function offer(list) {
+  s.candidates = list?.length ? list : null;
+  emit('candidates', { list: s.candidates || [] });
 }
 
 export function init(settings) {
@@ -38,6 +55,25 @@ export function init(settings) {
   on('settings', (next) => {
     if (s.navCtx) { s.navCtx.lang = next.lang; s.navCtx.mode = next.mode; }
   });
+  on('nav:rerouted', ({ route }) => s.trip && tripOut({ ...s.trip, distance_m: route.distance_m, duration_s: route.duration_s }));
+
+  // screen paths: typing or tapping does exactly what saying it would
+  on('ui:destination', ({ candidate }) => { offer(null); startRoute(candidate, s.settings.lang); });
+  on('ui:pick', ({ index }) => {
+    const c = s.candidates?.[index];
+    if (c) { offer(null); startRoute(c, s.convLang || s.settings.lang); }
+  });
+  on('ui:cancel', () => {
+    if (s.phase === 'NAVIGATING' || s.phase === 'ARRIVED') return act({ type: 'stop_route' });
+    offer(null);
+    setPhase('IDLE');
+  });
+  on('ui:voice', ({ muted }) => setVoice(muted));
+}
+
+function tripOut(trip) {
+  s.trip = trip;
+  emit('trip', trip);
 }
 
 export function greet() {
@@ -49,7 +85,7 @@ async function handle(text, lang, forced) {
   if (!text) return; // bare "chiku": gate already opened the follow-up window
   if (s.busy) return;
   s.busy = true;
-  hud.chiku('thinking');
+  emit('chiku', { state: 'thinking' });
   const slow = setTimeout(() => earcons.thinking(true), 1200);
   let resp;
   try {
@@ -73,7 +109,7 @@ async function handle(text, lang, forced) {
     clearTimeout(slow);
     earcons.thinking(false);
     s.busy = false;
-    hud.chiku('listening');
+    emit('chiku', { state: 'listening' });
   }
 
   const actions = resp.actions || [];
@@ -81,14 +117,17 @@ async function handle(text, lang, forced) {
 
   speaker.stop(); // cuts chiku's current normal line, never a turn instruction
   earcons.ding();
-  if (resp.reply) say(resp.reply.text, resp.reply.lang);
-  for (const a of actions) await act(a, resp.reply?.lang || lang);
+  const voice = actions.find((a) => a.type === 'set_voice');
+  if (voice && !voice.muted) setVoice(false); // unmute first so "i'm back" is heard
+  const id = resp.reply ? say(resp.reply.text, resp.reply.lang) : null;
+  if (voice?.muted) muteAfter(id);
+  for (const a of actions) if (a !== voice) await act(a, resp.reply?.lang || lang);
 }
 
 async function act(a, lang) {
   switch (a.type) {
     case 'set_candidates':
-      s.candidates = a.candidates.length ? a.candidates : null;
+      offer(a.candidates);
       s.convLang = lang; // "haa" alone can't tell us the language, the ask can
       if (s.phase !== 'NAVIGATING') setPhase(s.candidates ? 'AWAITING_CONFIRM' : 'IDLE');
       break;
@@ -107,6 +146,8 @@ async function act(a, lang) {
       sim.stop();
       speaker.stop({ force: true });
       s.navCtx = null;
+      s.trip = null;
+      offer(null);
       setPhase('IDLE');
       break;
     case 'set_lang':
@@ -140,7 +181,7 @@ async function startRoute(dest, lang) {
     say(t('net_down', lang), lang);
     return;
   }
-  s.candidates = null;
+  offer(null);
   s.navCtx = {
     lang: s.settings.lang, mode: s.settings.mode, verbosity: 'normal', destination: dest,
     api, t, say: speaker.say, prefetch: speaker.prefetch,
@@ -148,6 +189,13 @@ async function startRoute(dest, lang) {
   setPhase('NAVIGATING');
   hud.showRoute(route);
   navigator.startRoute(route, s.navCtx);
+  const from = { name: null, lat: pos.lat, lon: pos.lon };
+  tripOut({ from, to: { name: dest.name, lat: dest.lat, lon: dest.lon },
+            distance_m: route.distance_m, duration_s: route.duration_s });
+  // name the start ("thaltej, sg highway") once we know it; the panel shows "your location" till then
+  api.where(pos.lat, pos.lon, s.settings.lang)
+    .then(({ text }) => s.trip?.to.name === dest.name && tripOut({ ...s.trip, from: { ...from, name: text } }))
+    .catch(() => {});
   const first = route.steps[0]?.text?.prepare;
   if (first) speaker.say(first, { lang: s.settings.lang, priority: speaker.PRIORITY.NORMAL });
   const p = sim.params();

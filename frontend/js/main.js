@@ -48,19 +48,7 @@ document.getElementById('start').addEventListener('click', async (e) => {
   speaker.unlock();
   keepAwake();
   gate.init({ getPhase: dialog.phase, getSettings: () => state.settings });
-  try {
-    await listener.start({
-      lang: state.settings.lang,
-      useWebSpeech: state.health.stt === 'browser',
-      getPhase: dialog.phase,
-      preset: state.settings.mode === 'two_wheeler' ? 'bike' : undefined,
-    });
-    hud.chiku('listening');
-  } catch (err) {
-    console.warn('mic failed', err);
-    hud.chiku('off');
-    speaker.say(t('mic_denied', state.settings.lang), { lang: state.settings.lang });
-  }
+  await openMic();
   gps.start();
   emit('app:start', { settings: state.settings });
   dialog.greet();
@@ -78,7 +66,45 @@ document.getElementById('settings-close').onclick = () => {
   dlg.close();
 };
 
-on('speech:start', () => hud.chiku('heard'));
-on('gate:dropped', () => hud.chiku('listening'));
+let micMuted = false;
+
+async function openMic() {
+  try {
+    await listener.start({
+      lang: state.settings.lang,
+      useWebSpeech: state.health.stt === 'browser',
+      getPhase: dialog.phase,
+      preset: state.settings.mode === 'two_wheeler' ? 'bike' : undefined,
+    });
+    micMuted = false;
+    chiku('listening');
+  } catch (err) {
+    console.warn('mic failed', err);
+    micMuted = true;
+    chiku('off');
+    speaker.say(t('mic_denied', state.settings.lang), { lang: state.settings.lang });
+  }
+  emit('mic', { muted: micMuted });
+}
+
+// muting the mic really stops listening: nothing leaves the phone while it's off
+on('ui:mic', async ({ muted }) => {
+  if (muted) {
+    listener.stop();
+    micMuted = true;
+    chiku('off');
+    emit('mic', { muted: true });
+  } else {
+    await openMic();
+  }
+});
+
+const chiku = (state) => emit('chiku', { state });
+// the hud chip has no speaking look yet; a muted mic always reads as off
+on('chiku', ({ state }) => hud.chiku(micMuted && state !== 'speaking' ? 'off' : state === 'speaking' ? 'listening' : state));
+on('speech:start', () => chiku('heard'));
+on('gate:dropped', () => chiku('listening'));
+on('speak:start', () => chiku('speaking'));
+on('speak:end', () => chiku('listening'));
 on('status', ({ key, state: s, note }) => hud.status(key, s, note));
 boot();

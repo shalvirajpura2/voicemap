@@ -73,9 +73,19 @@ function fetchAudio(text, lang) {
 
 export function prefetch(text, lang) { if (text) fetchAudio(text, lang || 'en'); }
 
+let muted = false;
+// ride in silence: lines still reach the screen as captions, nothing plays
+export function setMuted(v) {
+  muted = !!v;
+  if (muted) stop({ force: true });
+}
+export const isMuted = () => muted;
+
 /** @returns {string} id */
 export function say(text, { lang = 'en', priority = PRIORITY.NORMAL } = {}) {
+  emit('said', { text, lang });
   const item = { id: `s${++seq}`, text, lang, priority, done: false };
+  if (muted) return item.id;
   // stable insert: after everything with >= priority
   const at = queue.findIndex((q) => q.priority < priority);
   at === -1 ? queue.push(item) : queue.splice(at, 0, item);
