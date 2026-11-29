@@ -8,7 +8,10 @@ import { fmtDist, scriptLang } from './hud.js';
 export const arriveAt = (ms) => new Date(ms).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }).toLowerCase();
 const mins = (s) => (s < 60 ? 'under a min' : s < 3600 ? `${Math.round(s / 60)} min` : `${Math.floor(s / 3600)} h ${Math.round((s % 3600) / 60)} min`);
 
+let _init = false;
 export function init() {
+  if (_init) return;
+  _init = true;
   const $ = (id) => document.getElementById(id);
   const el = $('trip'), end = $('trip-end');
   let phase = null, armed = null;
@@ -19,7 +22,13 @@ export function init() {
   const show = (on) => { el.hidden = !on; };
   const disarm = () => { clearTimeout(armed); armed = null; end.classList.remove('armed'); end.querySelector('span').textContent = 'end trip'; };
 
-  on('trip', ({ from, to }) => {
+  const left = (m, s) => {
+    text('trip-left', fmtDist(m));
+    text('trip-time', mins(s));
+    text('trip-eta', `arrive ${arriveAt(Date.now() + s * 1000)}`);
+  };
+  on('trip', ({ from, to, distance_m: m, duration_s: s }) => {
+    if (m != null && s != null) left(m, s);
     text('trip-from', from?.name || 'your location');
     text('trip-to', to?.name || 'destination');
     map.setEndpoints(from, to);
@@ -29,11 +38,8 @@ export function init() {
     if (phase == null) show(true);
     const { route } = navigator.current();
     if (!route) return;
-    const left = Math.max(0, route.cum_m.at(-1) - p.at_m);
-    const v = route.distance_m / (route.duration_s || 1);
-    text('trip-left', fmtDist(left));
-    text('trip-time', mins(left / v));
-    text('trip-eta', `arrive ${arriveAt(Date.now() + (left / v) * 1000)}`);
+    const m = Math.max(0, route.cum_m.at(-1) - p.at_m);
+    left(m, m / (route.distance_m / (route.duration_s || 1)));
   });
   // two taps, no browser confirm(): first arms, second ends
   end.onclick = () => {

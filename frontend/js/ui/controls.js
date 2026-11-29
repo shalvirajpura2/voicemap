@@ -12,7 +12,10 @@ function paint(btn, muted, onIcon, offIcon, onLabel, offLabel) {
   btn.title = muted ? offLabel : onLabel;
 }
 
+let _init = false;
 export function init() {
+  if (_init) return;
+  _init = true;
   const $ = (id) => document.getElementById(id);
   const mic = $('ctl-mic'), voice = $('ctl-voice'), recenter = $('ctl-recenter');
   const set = {
@@ -46,7 +49,10 @@ const WELCOME = {
 };
 
 // start screen language pills + settings button
+let _initWelcome = false;
 export function initWelcome() {
+  if (_initWelcome) return;
+  _initWelcome = true;
   const $ = (id) => document.getElementById(id);
   const sel = $('set-lang');
   const pills = [...document.querySelectorAll('#welcome .lang')];

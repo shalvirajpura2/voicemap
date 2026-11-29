@@ -17,7 +17,10 @@ function row(c, i, tag) {
     ${dist}</${tag}>`;
 }
 
+let _init = false;
 export function init() {
+  if (_init) return;
+  _init = true;
   const $ = (id) => document.getElementById(id);
   const box = $('search'), q = $('q'), list = $('sugg'), clear = $('q-clear'), note = $('sugg-note');
   let near = null, results = [], active = -1, seq = 0, timer = null;

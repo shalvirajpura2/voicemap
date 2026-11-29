@@ -83,12 +83,14 @@ export function arrowFor(step) {
   return has(step.modifier) ? step.modifier : 'straight';
 }
 
-const subFor = (step) => [step.landmark?.name, step.road_name].filter(Boolean).join(' · ');
+const textFor = (step) => step.fallback_text || step.text.approach;
+// skip the road name when the instruction already says it
+const subFor = (step) => [step.landmark?.name, textFor(step).includes(step.road_name) ? '' : step.road_name].filter(Boolean).join(' · ');
 
 export function showProgress(p, route) {
   const step = route?.steps[p.step_i];
   if (!step) return;
-  instruction(step.fallback_text || step.text.approach, subFor(step), arrowFor(step), Math.max(0, step.at_m - p.at_m));
+  instruction(textFor(step), subFor(step), arrowFor(step), Math.max(0, step.at_m - p.at_m));
 }
 
 export function showRoute(route) {
@@ -96,7 +98,7 @@ export function showRoute(route) {
   map.setPins(route.steps.map((s) => s.landmark).filter(Boolean));
   map.follow(true);
   const first = route.steps[1];
-  if (first) instruction(first.fallback_text || first.text.approach, subFor(first), arrowFor(first), first.at_m);
+  if (first) instruction(textFor(first), subFor(first), arrowFor(first), first.at_m);
 }
 
 function caption(text = '', lang) {
