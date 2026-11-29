@@ -283,3 +283,16 @@ def test_builder_crash_is_not_a_500(monkeypatch):
     monkeypatch.setattr(routing, "where", boom)
     r = turn("where am i")
     assert r.reply.text
+
+
+def test_turn_endpoint_round_trip(fakes):
+    from fastapi.testclient import TestClient
+    from app.main import app
+    set_llm, _ = fakes
+    set_llm({"intent": "not_for_me", "slots": {}, "lang": "hi", "addressed": False})
+    client = TestClient(app)
+    silent = client.post("/api/turn", json={"text": "kal movie chalein?", "phase": "NAVIGATING"}).json()
+    assert silent == {"intent": "not_for_me", "reply": None, "expect_followup": False, "actions": []}
+    r = client.post("/api/turn", json={"text": "kitna door hai", "phase": "NAVIGATING", "route_id": "r1",
+                                       "progress": prog(at_m=2000).model_dump()}).json()
+    assert r["intent"] == "eta" and r["reply"]["lang"] == "hi"
