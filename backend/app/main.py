@@ -1,4 +1,6 @@
 """FastAPI app: API routes + static frontend. Lead-owned wiring; logic lives in the modules."""
+import asyncio
+
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
@@ -85,14 +87,32 @@ async def text_to_speech(req: TtsReq):
     return Response(audio, media_type="audio/wav")
 
 
+_warming: set = set()
+
+
+async def _warm(req: RouteReq):
+    try:
+        await routing.build_route(req)
+    except Exception:
+        pass
+    finally:
+        _warming.discard(asyncio.current_task())
+
+
 @app.post("/api/turn", response_model=TurnResp, response_model_by_alias=True)
 async def turn(req: TurnReq):
-    return await dialog.handle(req)
+    resp = await dialog.handle(req)
+    # while the user says "haan", build the offered route so overpass is cached by confirm time
+    offered = next((a.candidates for a in resp.actions if getattr(a, "type", "") == "set_candidates"), None)
+    if offered and req.position:
+        warm = RouteReq(origin=req.position, destination=offered[0], lang=req.settings_lang)
+        _warming.add(asyncio.create_task(_warm(warm)))
+    return resp
 
 
 @app.get("/api/map/style.json")
-async def map_style():
-    return JSONResponse(await tiles.style())
+async def map_style(request: Request, lang: str = "en"):
+    return JSONResponse(await tiles.style(lang, str(request.base_url).rstrip("/")))
 
 
 @app.get("/api/map/proxy/{path:path}")
