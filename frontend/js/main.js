@@ -9,8 +9,11 @@ import { t } from './i18n.js';
 import * as gps from './nav/gps.js';
 import * as navigator from './nav/navigator.js';
 import * as sim from './nav/simulator.js';
+import * as controls from './ui/controls.js';
 import * as hud from './ui/hud.js';
 import * as map from './ui/map.js';
+import * as search from './ui/search.js';
+import * as trip from './ui/trip.js';
 
 const FREE_STYLE = 'https://tiles.openfreemap.org/styles/dark';
 const state = { health: null, settings: { lang: 'en', mode: 'car', passengers: false } };
@@ -26,6 +29,10 @@ async function boot() {
   if (style.startsWith('/') && !(await fetch(style).then((r) => r.ok).catch(() => false))) style = FREE_STYLE;
   map.init(document.getElementById('map'), style, [23.0225, 72.5714]);
   hud.wire(navigator.current);
+  search.init();
+  controls.init();
+  controls.initWelcome();
+  trip.init();
   hud.status('maps', state.health.maps === 'ola' ? 'ok' : 'warn', state.health.maps);
   hud.status('stt', state.health.stt === 'browser' ? 'warn' : 'ok', state.health.stt);
   hud.chiku('off');
@@ -99,9 +106,13 @@ on('ui:mic', async ({ muted }) => {
   }
 });
 
-const chiku = (state) => emit('chiku', { state });
-// the hud chip has no speaking look yet; a muted mic always reads as off
-on('chiku', ({ state }) => hud.chiku(micMuted && state !== 'speaking' ? 'off' : state === 'speaking' ? 'listening' : state));
+const chiku = (state) => emit('chiku', { state: micMuted && state !== 'speaking' ? 'off' : state });
+// start-screen language pills and the settings dialog both land here
+on('settings', (next) => {
+  if (next === state.settings) return;
+  Object.assign(state.settings, next);
+  listener.setLang?.(state.settings.lang);
+});
 on('speech:start', () => chiku('heard'));
 on('gate:dropped', () => chiku('listening'));
 on('speak:start', () => chiku('speaking'));
