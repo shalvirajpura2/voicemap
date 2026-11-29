@@ -26,7 +26,7 @@ RANK = {"fuel": 100, "place_of_worship": 90, "hospital": 85, "police": 80, "bank
         "college": 65, "cinema": 60, "bus_station": 60, "brand_shop": 55, "shop": 40, "hotel": 35}
 KNOWN = set(RANK) | {"restaurant", "cafe", "atm", "toilets", "pharmacy"}  # skips street addresses etc.
 STRONG = 60          # a candidate this good from overpass means we skip the paid ola call
-OVERPASS_BUDGET_S = 10
+OVERPASS_BUDGET_S = 4  # bridges have a city snapshot, landmarks fall back to ola
 FLYOVER_RE = re.compile(r"flyover|over ?bridge|\bROB\b|bridge|ફ્લાયઓવર|फ्लाईओवर", re.I)
 OLA_TYPES = {"fuel": "gas_station", "hospital": "hospital", "atm": "atm", "bank": "bank", "restaurant": "restaurant",
              "cafe": "cafe", "place_of_worship": "place_of_worship", "police": "police", "pharmacy": "pharmacy"}
