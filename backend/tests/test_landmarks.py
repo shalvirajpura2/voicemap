@@ -187,3 +187,4 @@ def test_enrich_never_fails(monkeypatch, no_ola):
     monkeypatch.setattr(maps, "overpass", overpass)
     r = asyncio.run(landmarks.enrich(north_route(), "en"))
     assert r.warnings == ["landmarks_unavailable"] and r.steps
+

@@ -88,8 +88,9 @@ def test_overpass_down_still_returns_route():
     runs = {k: v for k, v in fx["runs"]["osm"].items() if k != "overpass"}
     r = build("osm", responses=runs)
     assert "landmarks_unavailable" in r.warnings and r.steps[-1].type == "arrive"
-    # only the flyover named in osrm's road names survives, as a text hint
-    assert [b.name for b in r.bridges] == ["Shivranjani Flyover"]
+    # the city snapshot keeps the up/below calls alive without live overpass
+    got = {(b.name, b.relation) for b in r.bridges}
+    assert ("Pakwan Flyover", "beside_route") in got and ("Shivranjani Flyover", "on_route") in got
 
 
 def test_render_falls_back_when_not_ready(monkeypatch):

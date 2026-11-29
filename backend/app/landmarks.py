@@ -1,7 +1,9 @@
 """Landmark pick, side/position, bridges, corridor POIs (PLAN §5.4). Owner: agent A."""
 import asyncio
 import difflib
+import json
 import logging
+import pathlib
 import re
 
 from . import geo, maps
@@ -9,6 +11,16 @@ from .maps.base import Place
 from .schemas import Bridge, Landmark, Poi, Route, Step, StepText
 
 log = logging.getLogger("landmarks")
+
+# city bridge snapshots (tools/snapshot_bridges.py), used when live overpass is slow or down
+SNAPSHOTS = [w for f in sorted((pathlib.Path(__file__).parent / "data").glob("bridges_*.json"))
+             for w in json.loads(f.read_text(encoding="utf-8"))]
+
+
+def snapshot_bridges(route: Route, pad: float = 0.003) -> list:
+    lats, lons = [p[0] for p in route.geometry], [p[1] for p in route.geometry]
+    s, n, w, e = min(lats) - pad, max(lats) + pad, min(lons) - pad, max(lons) + pad
+    return [b for b in SNAPSHOTS if any(s <= a <= n and w <= o <= e for a, o in b["geometry"])]
 
 RANK = {"fuel": 100, "place_of_worship": 90, "hospital": 85, "police": 80, "bank": 70, "school": 65,
         "college": 65, "cinema": 60, "bus_station": 60, "brand_shop": 55, "shop": 40, "hotel": 35}
@@ -190,7 +202,7 @@ async def enrich(route: Route, lang: str, flyover_hints=()) -> Route:
     except Exception as e:
         log.warning("overpass unavailable: %r", e)
         route.warnings.append("landmarks_unavailable")
-        ov = {"pois": {}, "corridor": [], "bridges": []}
+        ov = {"pois": {}, "corridor": [], "bridges": snapshot_bridges(route)}
     try:
         await pick_landmarks(route, turn_idx, ov["pois"], lang)
         route.bridges = classify_bridges(route, ov["bridges"])
