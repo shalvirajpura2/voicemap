@@ -64,6 +64,11 @@ test('network down on reroute says so and retries every 15 s', async (t) => {
   await flush();
   assert.equal(r.calls.length, 1);
   assert.ok(r.said.some((s) => s.text === '<net_down>'));
+  // still off and past the 10 s debounce: the pending retry should be the only attempt
+  r.tick(11000);
+  r.fix(130, 110); r.fix(140, 120);
+  await flush();
+  assert.equal(r.calls.length, 1);
   fail = false;
   t.mock.timers.tick(15000);
   await flush();

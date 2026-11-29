@@ -49,7 +49,8 @@ export function startRoute(route, ctx = {}) {
   }
 
   async function reroute(force = false) {
-    if (s !== nav || s.rerouting || (!force && now() - s.lastReroute < DEBOUNCE_MS)) return;
+    // a pending retry owns the next attempt, so don't double up
+    if (s !== nav || s.rerouting || (!force && (s.retryTimer || now() - s.lastReroute < DEBOUNCE_MS))) return;
     s.rerouting = true;
     s.lastReroute = now();
     if (!force) say(phrase('rerouting'), P.NORMAL);
