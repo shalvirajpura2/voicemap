@@ -47,8 +47,8 @@ TYPE_ALIASES = {
 }
 MODS = {"left", "right", "slight left", "slight right", "sharp left", "sharp right", "straight", None}
 
-# per lang: turn phrases, short turn words (for chaining), and the rest of the maneuvers.
-# L/R in templates = the side word for that lang.
+# per lang tables. in (with side, without side) pairs: {S} = side word (बाईं / ડાબી),
+# {T} = short direction (बाएँ / ડાબે). {D} distance, {L} landmark clause, {A} action, {C} chain.
 T = {
     "en": {
         "turn": {"left": "turn left", "right": "turn right", "slight left": "take a slight left",
