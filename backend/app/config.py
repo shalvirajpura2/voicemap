@@ -35,7 +35,7 @@ LANGS = ["en", "hi", "gu"]
 # Pinned model IDs (agent C verifies these against current docs)
 SARVAM_STT_MODEL = "saarika:v2.5"
 SARVAM_TTS_MODEL = "bulbul:v2"
-GEMINI_MODEL = "gemini-2.5-flash"
+GEMINI_MODEL = "gemini-3.5-flash-lite"  # ~1 s json intents; 2.5-flash took ~5 s
 
 
 def _pick(setting, options):
