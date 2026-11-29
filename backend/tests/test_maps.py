@@ -162,3 +162,10 @@ def test_proxy_json_never_leaks_key():
     mock(lambda req: httpx.Response(200, json={"tiles": [f"https://api.olamaps.io/t/{{z}}.pbf?api_key={KEY}"]}))
     body, _ = asyncio.run(tiles.proxy("tiles/vector/v1/data/street.json", {}))
     assert KEY.encode() not in body and b"/api/map/proxy/t/" in body
+
+
+def test_ev_chargers_and_lpg_agencies_are_not_petrol_pumps():
+    from app.maps.base import Place
+    assert Place(name="TaTa Charging Station", kind="fuel").kind == "shop"
+    assert Place(name="Indane - Munikrupa Gas Agency", kind="fuel").kind == "shop"
+    assert Place(name="HP Petrol Pump", kind="fuel").kind == "fuel"

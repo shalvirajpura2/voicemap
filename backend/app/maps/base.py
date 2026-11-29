@@ -1,6 +1,10 @@
 """Provider-neutral raw types returned by maps/ola.py and maps/osm.py. Owner: agent A."""
+import re
 from dataclasses import dataclass, field
 from typing import Optional
+
+# ola files ev chargers and lpg agencies under gas_station; nobody calls those a petrol pump
+NOT_FUEL = re.compile(r"charg|ev|gas agency|lpg|indane|bharat gas|hp gas", re.I)
 
 
 @dataclass
@@ -35,6 +39,10 @@ class Place:
     dist_m: Optional[float] = None
     place_id: str = ""
     address: str = ""
+
+    def __post_init__(self):
+        if self.kind == "fuel" and NOT_FUEL.search(self.name or ""):
+            self.kind = "shop"
 
 
 # tests swap this for httpx.MockTransport

@@ -295,7 +295,7 @@ def dist(m: float, lang: str) -> str:
         n = int(round(m / (10 if m < 100 else 50)) * (10 if m < 100 else 50))
         return f"{max(n, 10)} " + ("metres", "मीटर", "મીટર")[LI[lang]]
     km = f"{m / 1000:.1f}".removesuffix(".0")
-    return f"{km} " + ("kilometres", "किलोमीटर", "કિલોમીટર")[LI[lang]]
+    return f"{km} " + ("kilometre" if km == "1" else "kilometres", "किलोमीटर", "કિલોમીટર")[LI[lang]]
 
 
 def duration(s: float, lang: str) -> str:
