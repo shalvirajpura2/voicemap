@@ -6,11 +6,12 @@ const P = {
   right: '<path d="M8 20v-7a4 4 0 0 1 4-4h7"/><path d="M15 5l4 4-4 4"/>',
   'slight left': '<path d="M15 20v-6L7.5 6.5"/><path d="M7 12.5V6h6.5"/>',
   'slight right': '<path d="M9 20v-6l7.5-7.5"/><path d="M10.5 6H17v6.5"/>',
-  'sharp left': '<path d="M16 21V5L6.5 14.5"/><path d="M6 8v7h7"/>',
-  'sharp right': '<path d="M8 21V5l9.5 9.5"/><path d="M18 8v7h-7"/>',
+  'sharp left': '<path d="M16 21V9a3.5 3.5 0 0 0-6-2.5L5.5 13"/><path d="M5 7.5V13h5.5"/>',
+  'sharp right': '<path d="M8 21V9a3.5 3.5 0 0 1 6-2.5l4.5 6.5"/><path d="M19 7.5V13h-5.5"/>',
   // india drives on the left, so a u-turn swings right
   uturn: '<path d="M8 21V10a4 4 0 0 1 8 0v8"/><path d="M12.5 15l3.5 3.5 3.5-3.5"/>',
-  roundabout: '<circle cx="12" cy="9" r="4"/><path d="M12 21v-8"/><path d="M15 6l3.5-3.5"/><path d="M14 2.5h4.5V7"/>',
+  // clockwise, the indian way round
+  roundabout: '<path d="M11 21v-5a4 4 0 1 1 4-4h6"/><path d="M18 9l3 3-3 3"/>',
   arrive: '<path d="M6 21V4"/><path d="M6 4h12l-2.5 4.5L18 13H6"/>',
   reroute: '<path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/>',
   chiku: '<path d="M20 12a8 8 0 0 1-11.7 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/>',
