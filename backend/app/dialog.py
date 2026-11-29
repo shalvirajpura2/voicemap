@@ -56,7 +56,7 @@ def strip_name(text: str):
 
 GU_MARK = {"che", "chhe", "chhu", "chu", "chhiye", "ketlu", "ketli", "ketlo", "javu", "jaavu", "jawu", "shu",
            "kyan", "nathi", "aaju", "baju", "ma", "pahelu", "biju", "kai", "valvanu", "aagal", "mane", "amne",
-           "hatu", "bolo", "saachu", "sachu", "barabar", "nako", "lai", "karo", "fari", "pachhi"}
+           "hatu", "bolo", "saachu", "sachu", "barabar", "nako", "lai", "karo", "fari", "pachhi", "thi", "javanu", "jaavanu", "valvu"}
 HI_MARK = {"hai", "hoon", "hu", "hain", "kitna", "kitni", "kya", "kahan", "kaha", "sahi", "jaana", "jana",
            "nahi", "nahin", "haan", "mujhe", "mein", "raste", "rasta", "pe", "par", "kab", "kidhar", "aage",
            "agla", "phir", "dobara", "theek", "thik", "band", "batao", "hum", "chahiye", "aas", "paas", "kaun",
