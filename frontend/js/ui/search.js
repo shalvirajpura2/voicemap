@@ -5,14 +5,15 @@ import { icon } from './icons.js';
 import { fmtDist, scriptLang } from './hud.js';
 
 const AHMEDABAD = { lat: 23.0225, lon: 72.5714 };
-const short = (addr = '') => addr.split(',').map((s) => s.trim()).filter(Boolean).slice(0, 2).join(', ');
+// the address often repeats the name first, skip that part
+const short = (addr = '', name = '') => addr.split(',').map((s) => s.trim()).filter((s) => s && s !== name).slice(0, 2).join(', ');
 const esc = (s = '') => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
 function row(c, i, tag) {
   const dist = c.dist_m != null ? `<span class="dist">${fmtDist(c.dist_m)}</span>` : '';
   return `<${tag} class="place" data-i="${i}" ${tag === 'li' ? `role="option" id="sugg-${i}"` : 'type="button"'}>
     <span class="idx" aria-hidden="true">${tag === 'li' ? icon('pin') : i + 1}</span>
-    <span class="what"><span class="name" lang="${scriptLang(c.name)}">${esc(c.name)}</span><span class="addr" lang="${scriptLang(c.address)}">${esc(short(c.address))}</span></span>
+    <span class="what"><span class="name" lang="${scriptLang(c.name)}">${esc(c.name)}</span><span class="addr" lang="${scriptLang(c.address)}">${esc(short(c.address, c.name))}</span></span>
     ${dist}</${tag}>`;
 }
 

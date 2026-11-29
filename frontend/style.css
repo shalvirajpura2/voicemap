@@ -46,12 +46,17 @@ p, h1, h2 { margin: 0; }
 @media (orientation: landscape) and (max-height: 560px) {
   #app { grid-template-rows: 1fr; grid-template-columns: minmax(0, 1fr) minmax(300px, 40%); }
   #panel { margin: 0; max-height: none; border-radius: 0; border-top: 0; border-left: 1px solid var(--line); padding-top: var(--st); justify-content: center; }
+  #panel { overflow-x: hidden; gap: 8px; }
   #rail { right: 12px; }
+  .glyph { width: 60px; height: 60px; } .glyph .ic { width: 44px; height: 44px; }
+  .dist .num { font-size: 40px; }
+  .trip-meta { flex-wrap: wrap; gap: 8px 14px; }
 }
+@media (max-height: 460px) { #rail .rail-group:first-child { display: none; } }
 /* desktop / tablet: an intentional side panel, phone-width */
 @media (min-width: 900px) and (min-height: 561px) {
   #app { grid-template-rows: 1fr; grid-template-columns: 420px minmax(0, 1fr); }
-  #panel { grid-column: 1; grid-row: 1; margin: 0; max-height: none; border-radius: 0; border-top: 0; border-right: 1px solid var(--line); padding: 28px 0; justify-content: flex-end; }
+  #panel { grid-column: 1; grid-row: 1; margin: 0; max-height: none; border-radius: 0; border-top: 0; border-right: 1px solid var(--line); padding: 84px 0 28px; justify-content: flex-start; }
   #panel::before { content: "chiku"; position: absolute; top: 24px; left: 28px; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
   #panel > section { padding: 0 28px; }
   #stage { grid-column: 2; grid-row: 1; }
@@ -116,7 +121,7 @@ p, h1, h2 { margin: 0; }
 .from { color: var(--fg-2); font-size: 16px; }
 .to { font-size: 18px; font-weight: 600; }
 .trip-meta { display: flex; align-items: center; gap: 14px; }
-.stat { display: flex; align-items: baseline; gap: 8px; font-variant-numeric: tabular-nums; }
+.stat { white-space: nowrap; display: flex; align-items: baseline; gap: 8px; font-variant-numeric: tabular-nums; }
 .stat b { font-size: 20px; font-weight: 600; }
 .stat small { font-size: 16px; color: var(--muted); }
 .eta { flex: 1; font-size: 16px; color: var(--fg-2); white-space: nowrap; }
@@ -201,7 +206,7 @@ body:has(#start[hidden]) #welcome { display: none; }
 .hint { margin-top: 14px; text-align: center; color: var(--muted); font-size: 15px; }
 @media (min-width: 900px) and (min-height: 561px) { #welcome { align-items: center; } }
 @media (orientation: landscape) and (max-height: 560px) {
-  #welcome { align-items: center; background: rgba(14, 17, 22, .9); }
+  #welcome { align-items: center; background: rgba(14, 17, 22, .97); }
   .welcome-inner { max-width: 640px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
   .welcome-inner > :nth-child(-n+3) { grid-column: 1; }
   .welcome-inner > :nth-child(n+4) { grid-column: 2; }

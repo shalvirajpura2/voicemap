@@ -112,6 +112,7 @@ let wired = false;
 export function wire(current) {
   if (wired) return;
   wired = true;
+  if (!$('arrow')?.dataset.key) instruction($('instruction')?.textContent ?? '', '', 'chiku');
   on('nav:progress', (p) => {
     map.setUser(p.lat, p.lon, p.heading);
     if (p.off_m > 50) instruction('off route, finding a new way…', '', 'reroute');
