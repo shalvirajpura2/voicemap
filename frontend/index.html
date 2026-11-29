@@ -51,7 +51,12 @@
   </dialog>
   <button id="settings-open" aria-label="Settings">⚙</button>
 
-  <div id="sim" hidden></div>
+  <div id="sim" hidden role="group" aria-label="simulator">
+    <button id="sim-play" type="button" aria-label="play or pause the simulated drive">pause</button>
+    <label>speed <input id="sim-speed" type="range" min="5" max="100" step="5" value="30"></label>
+    <output id="sim-speed-val" for="sim-speed">30 km/h</output>
+    <span id="sim-scn"></span>
+  </div>
 
   <script type="module" src="js/main.js"></script>
 </body>
