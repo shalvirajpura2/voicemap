@@ -6,12 +6,12 @@ import unicodedata
 
 from . import config, landmarks, routing, store
 from .providers import llm
-from .schemas import (ActSetCandidates, ActSetLang, ActSetVerbosity, ActSimple, ActStartRoute, Candidate, LatLon,
+from .schemas import (ActSetCandidates, ActSetLang, ActSetVerbosity, ActSetVoice, ActSimple, ActStartRoute, Candidate, LatLon,
                       Reply, TurnReq, TurnResp)
 
 INTENTS = ["set_destination", "confirm", "deny", "on_route_check", "next_turn", "flyover_which_way",
            "whats_around", "where_am_i", "eta", "repeat", "change_destination", "stop_navigation",
-           "set_language", "quiet", "not_for_me", "unknown"]
+           "set_language", "quiet", "mute_voice", "unmute_voice", "destination_info", "not_for_me", "unknown"]
 LLM_TIMEOUT = 2.5
 GPS_WEAK_M = 40
 ON_ROUTE_M = 30
@@ -151,9 +151,21 @@ NEXT = rx("next turn", r"next (?:direction|instruction|step|move)", "which way",
 REPEAT = rx("again", "repeat", "come again", "what did you say", "pardon", r"phir ?se", r"fir ?se", "dobara",
             "dubara", r"kya (?:bola|kaha)", r"fari\S*", r"phari\S*", r"shu kahyu", "फिर से", "फिरसे", "दोबारा",
             r"क्या (?:बोला|कहा)", r"ફરી\S*", "શું કહ્યું", "શુ કહ્યુ")
-QUIET = rx("be quiet", "quiet", "talk less", "speak less", "less talking", "stop talking", "shut up", "silent",
-           "mute", r"chup (?:raho|rahiye|ho ja|kar|re|thai ja)", r"kam bol\S*", r"o?chh?u bol\S*", "shant", "shaant",
-           r"चुप (?:रहो|रहिए|हो)", r"कम बोल\S*", "शांत", "ચૂપ", "ચુપ", "શાંત", r"ઓછું બોલ\S*", r"ઓછુ બોલ\S*")
+QUIET = rx("talk less", "speak less", "less talking", r"kam bol\S*", r"o?chh?u bol\S*", r"कम बोल\S*",
+           r"ઓછું બોલ\S*", r"ઓછુ બોલ\S*")
+# full silence: the rider just wants to ride, the screen carries on
+MUTE = rx("be quiet", "quiet", "stop talking", "shut up", "silent", "silence", r"(?<!un)mute", "no voice",
+          r"chup (?:raho|rahiye|ho ja\S*|kar|re|thai ja)", r"^chup$", "shant", "shaant", r"mat bol\S*",
+          r"(?:awaa?z|avaa?j) (?:band|bandh)\S*", r"bol\S* (?:band|bandh)\S*",
+          r"चुप (?:रहो|रहिए|हो\S*)", "^चुप$", "शांत", r"मत बोल\S*", r"आवाज़? बंद\S*", r"बोलना बंद\S*",
+          "ચૂપ", "ચુપ", "શાંત", r"અવાજ બંધ\S*", r"બોલવાનું બંધ\S*", r"ના બોલ\S*")
+UNMUTE = rx("unmute", "speak again", "talk again", "start talking", "voice on", "sound on", r"talk to me",
+            r"(?:awaa?z|avaa?j) (?:chalu|on|shuru)\S*", r"bol\S* (?:chalu|shuru)\S*", r"wapas bolo",
+            r"आवाज़? (?:चालू|ऑन)\S*", r"बोलना (?:शुरू|चालू)\S*", r"અવાજ ચાલુ\S*", r"બોલવાનું (?:ચાલુ|શરૂ)\S*")
+DEST_INFO = rx(r"where (?:am i|are we) (?:going|headed|heading)", r"what(?:'?s| is) (?:my|the|our) destination",
+               r"which (?:place|destination)", r"kaha+n? ja (?:rahe|raha|rahi)\S*", r"ky?a+n? ja(?:i|y)? ?(?:rahya|raheya|che|chhe|iye)\S*",
+               r"manzil", r"destination (?:kya|kaun|shu|kai)\S*", "मंज़िल", "मंजिल", r"कहाँ जा रहे\S*", r"कहां जा रहे\S*",
+               r"ક્યાં જઈ રહ્યા\S*", r"ક્યાં જઈએ\S*", r"કયાં જઈ રહ્યા\S*")
 
 PRONOUN = r"(?:mujhe|muje|mereko|mere ko|humein|hame|hamein|hum|main|mai|i|mane|amne|ame|hu|मुझे|हमें|हम|મને|અમને|અમે|હું)"
 DEST = [re.compile(_chars(p)) for p in (
@@ -197,7 +209,8 @@ def fast_path(text: str):
             return "whats_around", {"category": cat}
     if AROUND.search(t):
         return "whats_around", {"category": None}
-    for intent, pat in (("where_am_i", WHERE), ("eta", ETA), ("flyover_which_way", FLYOVER),
+    for intent, pat in (("unmute_voice", UNMUTE), ("mute_voice", MUTE), ("destination_info", DEST_INFO),
+                        ("where_am_i", WHERE), ("eta", ETA), ("flyover_which_way", FLYOVER),
                         ("on_route_check", ON_ROUTE), ("next_turn", NEXT), ("repeat", REPEAT), ("quiet", QUIET)):
         if pat.search(t):
             return intent, {}
@@ -263,6 +276,12 @@ T = {
     "stopped": ("okay, navigation stopped.", "ठीक है, नेविगेशन बंद कर दिया।", "સારું, નેવિગેશન બંધ કર્યું."),
     "lang_set": ("okay, I'll speak English now.", "ठीक है, अब हिंदी में बात करते हैं।",
                  "સારું, હવે ગુજરાતીમાં વાત કરીએ."),
+    "muted": ("okay, riding in silence. say 'talk to me' when you want me back.",
+              "ठीक है, अब चुप रहूँगा। वापस सुनना हो तो कहिए, बोलना शुरू करो।",
+              "સારું, હવે ચૂપ રહીશ. પાછું સાંભળવું હોય તો કહો, બોલવાનું ચાલુ કરો."),
+    "unmuted": ("i'm back.", "मैं वापस आ गया।", "હું પાછો આવી ગયો."),
+    "heading_to": ("we're heading to {name}. {d} to go, about {t}.", "हम {name} जा रहे हैं। {d} बाकी, लगभग {t}।",
+                   "આપણે {name} જઈ રહ્યા છીએ. {d} બાકી, લગભગ {t}."),
     "quiet": ("okay, I'll only speak at the turns.", "ठीक है, अब सिर्फ़ मोड़ों पर ही बताया जाएगा।",
               "સારું, હવે ફક્ત વળાંક પર જ બોલીશ."),
 }
@@ -547,6 +566,23 @@ async def b_quiet(c: Ctx, intent: str):
     return c.resp(intent, "quiet", actions=[ActSetVerbosity(level="quiet")])
 
 
+async def b_mute(c: Ctx, intent: str):
+    return c.resp(intent, "muted", actions=[ActSetVoice(muted=True)])
+
+
+async def b_unmute(c: Ctx, intent: str):
+    return c.resp(intent, "unmuted", actions=[ActSetVoice(muted=False)])
+
+
+async def b_dest_info(c: Ctx, intent: str):
+    if r := _no_route(c, intent):
+        return r
+    name = store.destination(c.route.route_id) or "your destination"
+    left = max(0.0, c.route.distance_m - c.p.at_m) if c.p else c.route.distance_m
+    secs = left * c.route.duration_s / c.route.distance_m if c.route.distance_m else 0
+    return c.resp(intent, text=t("heading_to", c.lang, name=name, d=dist(left, c.lang), t=duration(secs, c.lang)))
+
+
 async def b_unknown(c: Ctx, intent: str):
     return c.resp("unknown", "didnt_catch", followup=True)
 
@@ -555,6 +591,7 @@ BUILDERS = {"set_destination": b_destination, "change_destination": b_destinatio
             "deny": b_deny, "on_route_check": b_on_route, "next_turn": b_next_turn,
             "flyover_which_way": b_flyover, "whats_around": b_around, "where_am_i": b_where, "eta": b_eta,
             "repeat": b_repeat, "stop_navigation": b_stop, "set_language": b_lang, "quiet": b_quiet,
+            "mute_voice": b_mute, "unmute_voice": b_unmute, "destination_info": b_dest_info,
             "unknown": b_unknown}
 
 

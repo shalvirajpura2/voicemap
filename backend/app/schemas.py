@@ -179,7 +179,12 @@ class ActSetVerbosity(BaseModel):
     level: Literal["normal", "quiet"]
 
 
-Action = Union[ActStartRoute, ActSetCandidates, ActSimple, ActSetLang, ActSetVerbosity]
+class ActSetVoice(BaseModel):
+    type: Literal["set_voice"] = "set_voice"
+    muted: bool
+
+
+Action = Union[ActStartRoute, ActSetCandidates, ActSimple, ActSetLang, ActSetVerbosity, ActSetVoice]
 
 
 class TurnReq(BaseModel):

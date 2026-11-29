@@ -16,3 +16,16 @@ def put(route: Route) -> None:
 
 def get(route_id: str):
     return _routes.get(route_id)
+
+
+_dest: "OrderedDict[str, str]" = OrderedDict()
+
+
+def name_destination(route_id: str, name: str) -> None:
+    _dest[route_id] = name
+    while len(_dest) > MAX:
+        _dest.popitem(last=False)
+
+
+def destination(route_id: str):
+    return _dest.get(route_id)

@@ -48,6 +48,7 @@ async def geocode(req: GeocodeReq):
 async def route(req: RouteReq):
     r = await _from_warm(req) or await routing.build_route(req)
     store.put(r)
+    store.name_destination(r.route_id, req.destination.name)
     return r
 
 

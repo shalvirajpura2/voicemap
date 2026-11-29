@@ -16,7 +16,7 @@ FAST = [
     ("how long will it take", "eta", {}), ("say that again", "repeat", {}),
     ("which way at the flyover", "flyover_which_way", {}), ("stop navigation", "stop_navigation", {}),
     ("where am i", "where_am_i", {}), ("any petrol pump nearby", "whats_around", {"category": "fuel"}),
-    ("is there an ATM", "whats_around", {"category": "atm"}), ("be quiet", "quiet", {}),
+    ("is there an ATM", "whats_around", {"category": "atm"}), ("be quiet", "mute_voice", {}),
     ("speak in gujarati", "set_language", {"lang": "gu"}), ("what's next", "next_turn", {}),
     ("take me to ISKCON temple", "set_destination", {"query": "iskcon temple"}),
     ("the second one", "confirm", {"choice": 2}),
@@ -29,6 +29,10 @@ FAST = [
     ("paas mein hospital hai kya", "whats_around", {"category": "hospital"}),
     ("kya hai aas paas", "whats_around", {"category": None}), ("toilet kahan milega", "whats_around", {"category": "toilets"}),
     ("hindi mein bolo", "set_language", {"lang": "hi"}), ("kam bolo", "quiet", {}),
+    ("chup ho jao", "mute_voice", {}), ("mute", "mute_voice", {}), ("ચૂપ થઈ જા", "mute_voice", {}),
+    ("आवाज़ बंद करो", "mute_voice", {}), ("unmute", "unmute_voice", {}), ("bolna shuru karo", "unmute_voice", {}),
+    ("બોલવાનું ચાલુ કર", "unmute_voice", {}), ("where am i going", "destination_info", {}),
+    ("kahan ja rahe hain", "destination_info", {}), ("ક્યાં જઈ રહ્યા છીએ", "destination_info", {}),
     ("ISKCON mandir jaana hai", "set_destination", {"query": "iskcon mandir"}),
     ("mujhe kalupur station jana hai", "set_destination", {"query": "kalupur station"}),
     ("मुझे कांकरिया जाना है", "set_destination", {"query": "कांकरिया"}), ("पहला वाला", "confirm", {"choice": 1}),
@@ -267,7 +271,11 @@ def test_actions():
     assert turn("stop navigation").actions[0].type == "stop_route"
     assert turn("gujarati ma bolo").actions[0].lang == "gu"
     assert turn("gujarati ma bolo").reply.lang == "gu"
-    assert turn("be quiet").actions[0].level == "quiet"
+    assert turn("kam bolo").actions[0].level == "quiet"
+    assert turn("be quiet").actions[0].muted is True
+    assert turn("bolna shuru karo").actions[0].muted is False
+    r = turn("where am i going")
+    assert r.intent == "destination_info" and r.reply.text.startswith("we're heading to")
     r = turn("phir se bolo")
     assert r.actions[0].type == "repeat_last" and r.reply is None
 
