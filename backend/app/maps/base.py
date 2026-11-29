@@ -56,7 +56,7 @@ KINDS = {
     "school": "school", "college": "college", "university": "college",
     "cinema": "cinema", "movie_theater": "cinema", "bus_station": "bus_station",
     "lodging": "hotel", "hotel": "hotel", "restaurant": "restaurant", "cafe": "cafe",
-    "toilets": "toilets", "shopping_mall": "shop",
+    "toilets": "toilets", "shopping_mall": "shop", "pharmacy": "pharmacy",
 }
 
 

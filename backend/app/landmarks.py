@@ -12,6 +12,7 @@ log = logging.getLogger("landmarks")
 
 RANK = {"fuel": 100, "place_of_worship": 90, "hospital": 85, "police": 80, "bank": 70, "school": 65,
         "college": 65, "cinema": 60, "bus_station": 60, "brand_shop": 55, "shop": 40, "hotel": 35}
+KNOWN = set(RANK) | {"restaurant", "cafe", "atm", "toilets", "pharmacy"}  # skips street addresses etc.
 STRONG = 60          # a candidate this good from overpass means we skip the paid ola call
 OVERPASS_BUDGET_S = 10
 FLYOVER_RE = re.compile(r"flyover|over ?bridge|\bROB\b|bridge|ફ્લાયઓવર|फ्लाईओवर", re.I)
@@ -44,7 +45,7 @@ def _dedupe(places):
 async def _ola_candidates(m, lang, step):
     # cost: 1 nearby + up to 2 details calls, only for turns overpass left weak
     found = await maps.nearby(m[0], m[1], 80, lang)
-    found = [p for p in found if p.name or p.kind == "fuel"]
+    found = [p for p in found if p.kind in KNOWN and (p.name or p.kind == "fuel")]
     found.sort(key=lambda p: -_score(p, m, step))
     top = await asyncio.gather(*(maps.details(p.place_id) for p in found[:2]), return_exceptions=True)
     return [Place(name=p.name, kind=p.kind, lat=d.lat, lon=d.lon, place_id=p.place_id)
@@ -219,8 +220,9 @@ async def around(route: Route, at_m: float, category, lang: str) -> list:
         lat, lon, _ = geo.point_at(route.geometry, route.cum_m, a)
         try:
             found = await maps.nearby(round(lat, 4), round(lon, 4), 400, lang, OLA_TYPES.get(kind))
-        except Exception as e:
-            log.info("ola corridor nearby failed: %r", e)
+        except Exception:
+            if not out:
+                raise  # dialog handles it; partial results beat an error
             break
         for p in found:
             if not p.name or any(difflib.SequenceMatcher(None, p.name.lower(), q.name.lower()).ratio() >= 0.8

@@ -9,6 +9,7 @@ from .base import Place, RawRoute, RawStep
 
 OVERPASS_MIRRORS = ["https://overpass.kumi.systems/api/interpreter",
                     "https://maps.mail.ru/osm/tools/overpass/api/interpreter"]
+OVERPASS_TIMEOUT_S = 12.0
 POI_RE = "^(fuel|place_of_worship|hospital|bank|school|college|police|bus_station|cinema)$"
 CORRIDOR_KINDS = ("fuel", "hospital", "atm", "bank", "toilets", "restaurant", "cafe")
 CORRIDOR_RE = f"^({'|'.join(CORRIDOR_KINDS)})$"
@@ -120,12 +121,12 @@ def _query(maneuvers, corridor, want_pois):
     return "\n".join(q)
 
 
-async def overpass(maneuvers: list, corridor: list, want_pois: bool, timeout: float = 12.0) -> dict:
+async def overpass(maneuvers: list, corridor: list, want_pois: bool) -> dict:
     """-> {"pois": {maneuver_index: [Place]}, "corridor": [Place], "bridges": [{name, geometry}]}"""
     q = _query(maneuvers, corridor, want_pois)
 
     async def one(url):
-        async with base.client(timeout) as c:
+        async with base.client(OVERPASS_TIMEOUT_S) as c:
             r = await c.post(url, data={"data": q})
             r.raise_for_status()
             d = r.json()

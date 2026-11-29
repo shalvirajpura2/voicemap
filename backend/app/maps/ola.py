@@ -27,7 +27,7 @@ def _ll(p):
 
 def _road(text):
     m = re.search(r"\b(?:onto|on) (.+?)$", text or "")
-    return m.group(1) if m else ""
+    return m.group(1) if m and not m.group(1).lower().startswith(("the ", "your ")) else ""
 
 
 async def route(origin, dest, mode: str, lang: str, heading=None) -> RawRoute:
