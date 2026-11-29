@@ -72,6 +72,8 @@ def detect_lang(text: str, stt_lang: str, settings_lang: str) -> str:
     gu, hi = len(toks & GU_MARK), len(toks & HI_MARK)
     if gu or hi:
         return "gu" if gu > hi else "hi" if hi > gu else (stt_lang if stt_lang in ("hi", "gu") else "hi")
+    if len(toks) <= 2 and stt_lang in ("hi", "gu"):
+        return stt_lang  # "haa", "ok" carry no language of their own
     if re.search(r"[a-z]", text.lower()):
         return "en"
     return stt_lang if stt_lang in config.LANGS else settings_lang
