@@ -61,7 +61,7 @@ function tick(s, scen, trigger) {
   const v = s.speedKmh / 3.6;
   let p, heading, speed = v;
   if (s.off) {
-    // wrong turn: drive 150 m off the route, then wait there for the reroute
+    // missed turn: drive 150 m straight on, then wait there for the reroute
     s.off.m = Math.min(150, s.off.m + v);
     if (s.off.m >= 150) speed = 0;
     p = offset(s.off.from, s.off.brg, s.off.m);
@@ -72,7 +72,8 @@ function tick(s, scen, trigger) {
     if (!s.fired && s.m >= trigger.at_m) {
       s.fired = true;
       s.m = trigger.at_m;
-      if (scen.has('wrongturn')) s.off = { from: pointAt(s.route, s.m).p, brg: (trigger.bearing_after + 90) % 360, m: 0 };
+      // the classic mistake: miss the turn and keep going straight
+      if (scen.has('wrongturn')) s.off = { from: pointAt(s.route, s.m).p, brg: trigger.bearing_before, m: 0 };
       if (scen.has('gpsdrop')) s.dropUntil = Date.now() + 15000;
       if (scen.has('netdrop')) s.netTimer = netDrop(30000);
     }

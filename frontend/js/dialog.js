@@ -89,10 +89,12 @@ async function act(a, lang) {
   switch (a.type) {
     case 'set_candidates':
       s.candidates = a.candidates.length ? a.candidates : null;
+      s.convLang = lang; // "haa" alone can't tell us the language, the ask can
       if (s.phase !== 'NAVIGATING') setPhase(s.candidates ? 'AWAITING_CONFIRM' : 'IDLE');
       break;
     case 'start_route':
       // talk back in the language the rider just used, not whatever settings said
+      lang = s.convLang || lang;
       if (lang && lang !== s.settings.lang) {
         s.settings.lang = lang;
         listener.setLang(lang);
