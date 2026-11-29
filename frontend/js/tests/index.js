@@ -2,3 +2,4 @@
 import './progress.test.js';
 import './announcer.test.js';
 import './navigator.test.js';
+import './simulator.test.js';
