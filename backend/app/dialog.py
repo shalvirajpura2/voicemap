@@ -6,7 +6,7 @@ import unicodedata
 
 from . import config, landmarks, routing, store
 from .providers import llm
-from .schemas import (ActSetCandidates, ActSetLang, ActSetVerbosity, ActSimple, ActStartRoute, Candidate,
+from .schemas import (ActSetCandidates, ActSetLang, ActSetVerbosity, ActSimple, ActStartRoute, Candidate, LatLon,
                       Reply, TurnReq, TurnResp)
 
 INTENTS = ["set_destination", "confirm", "deny", "on_route_check", "next_turn", "flyover_which_way",
@@ -392,7 +392,7 @@ async def b_destination(c: Ctx, intent: str):
         return c.resp(intent, "where_to", followup=True)
     here = c.here()
     try:
-        cands = await routing.geocode(query, {"lat": here[0], "lon": here[1]} if here else None, c.lang)
+        cands = await routing.geocode(query, LatLon(lat=here[0], lon=here[1]) if here else None, c.lang)
     except Exception:
         return c.resp(intent, "search_down", followup=True)
     cands = [x if isinstance(x, Candidate) else Candidate(**x) for x in cands or []]

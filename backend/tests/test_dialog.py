@@ -104,6 +104,7 @@ def fakes(monkeypatch):
     calls = {"llm": 0}
 
     async def geocode(query, near, lang):
+        assert near is None or hasattr(near, "lat")  # real routing.geocode reads near.lat
         return {"iskcon temple": [Candidate(name="ISKCON Temple", lat=23.03, lon=72.51, dist_m=4200)],
                 "kankaria": [Candidate(name="Kankaria Lake", lat=23.0, lon=72.6, dist_m=6100),
                              Candidate(name="Kankaria Zoo", lat=23.0, lon=72.6, dist_m=6400),
