@@ -3,19 +3,27 @@ import { emit } from '../bus.js';
 
 const ACCENT = '#F5A524', CASING = '#3B2606';
 let map;
-let routeGeom = null, user = null, pins = [], ends = [], following = false;
+let styled = false, routeGeom = null, user = null, pins = [], ends = [], following = false;
 
 export function init(el, styleUrl, [lat, lon]) {
   // maplibregl needs absolute URLs for styles served by our backend
   const style = styleUrl.startsWith('/') ? location.origin + styleUrl : styleUrl;
   map = new maplibregl.Map({ container: el, style, center: [lon, lat], zoom: 13, attributionControl: { compact: true } });
   // a style swap (language change) wipes our layers, so put them back
-  map.on('style.load', drawRoute);
+  map.on('style.load', () => { styled = true; drawRoute(); quietPois(); });
   // a finger on the map means "let me look around": stop chasing the rider
   map.on('dragstart', () => setFollowing(false));
   // the panel beside/below the map changes size with its content
   globalThis.ResizeObserver && new ResizeObserver(() => map.resize()).observe(el);
   return map;
+}
+
+// shop and cafe icons only when you zoom right in; the route and our landmarks stay the loud bits
+function quietPois() {
+  for (const l of map.getStyle()?.layers ?? []) {
+    if (!/poi/i.test(l.id) || /metro|rail|airport/.test(l.id)) continue;
+    try { map.setLayerZoomRange(l.id, Math.max(l.minzoom ?? 0, 17), Math.max(l.maxzoom ?? 24, 18)); } catch (e) { console.warn('poi layer', l.id, e); }
+  }
 }
 
 function setFollowing(on) {
@@ -26,7 +34,8 @@ function setFollowing(on) {
 
 function drawRoute() {
   if (!map || !routeGeom) return;
-  if (!map.isStyleLoaded()) return void map.once('idle', drawRoute);
+  // style.load calls us again, so no need to wait on 'idle' (it can fire before the style settles)
+  if (!styled) return;
   const data = { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: routeGeom.map(([la, lo]) => [lo, la]) } };
   const src = map.getSource('vm-route');
   if (src) return void src.setData(data);
