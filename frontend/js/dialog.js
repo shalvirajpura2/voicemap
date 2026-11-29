@@ -92,6 +92,12 @@ async function act(a, lang) {
       if (s.phase !== 'NAVIGATING') setPhase(s.candidates ? 'AWAITING_CONFIRM' : 'IDLE');
       break;
     case 'start_route':
+      // talk back in the language the rider just used, not whatever settings said
+      if (lang && lang !== s.settings.lang) {
+        s.settings.lang = lang;
+        listener.setLang(lang);
+        emit('settings', s.settings);
+      }
       await startRoute(a.destination, lang);
       break;
     case 'stop_route':

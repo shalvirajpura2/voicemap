@@ -119,3 +119,18 @@ def test_geocode_raises_when_everything_fails():
     base.TRANSPORT = httpx.MockTransport(lambda req: httpx.Response(500))
     with pytest.raises(httpx.HTTPStatusError):
         asyncio.run(routing.geocode("nowhere", None, "en"))
+
+
+def test_near_duplicate_places_collapse(monkeypatch):
+    import asyncio
+    from app.maps.base import Place
+    from app.schemas import LatLon
+
+    async def search(q, near, lang):
+        return [Place("ISKCON Temple, Ahmedabad", "place_of_worship", 23.0273, 72.5082),
+                Place("ISKCON Temple", "place_of_worship", 23.0275, 72.5085),
+                Place("ISKCON Temple", "place_of_worship", 23.0290, 72.5070),
+                Place("ISKCON Temple Surat", "place_of_worship", 21.17, 72.83)]
+    monkeypatch.setattr(routing.maps, "search", search)
+    out = asyncio.run(routing.geocode("iskcon", LatLon(lat=23.05, lon=72.51), "en"))
+    assert [c.name for c in out] == ["ISKCON Temple, Ahmedabad", "ISKCON Temple Surat"]

@@ -1,4 +1,5 @@
 """Provider-neutral route building (PLAN §5.3) + geocode/where facades over maps/. Owner: agent A."""
+import difflib
 import uuid
 
 from . import geo, instructions, landmarks, maps
@@ -116,11 +117,21 @@ async def geocode(query: str, near, lang: str) -> list:
     """-> [Candidate] (max 3)"""
     nearp = (near.lat, near.lon) if near else None
     out = []
-    for p in (await maps.search(query, nearp, lang))[:3]:
+    for p in await maps.search(query, nearp, lang):
+        # "ISKCON Temple" x3 within a few hundred metres is one place to a rider
+        if any(geo.haversine((c.lat, c.lon), (p.lat, p.lon)) < 600 and _same_name(c.name, p.name) for c in out):
+            continue
         d = geo.haversine(nearp, (p.lat, p.lon)) if nearp else p.dist_m
         out.append(Candidate(name=p.name, address=p.address, lat=p.lat, lon=p.lon,
                              dist_m=round(d) if d is not None else None))
+        if len(out) == 3:
+            break
     return out
+
+
+def _same_name(a: str, b: str) -> bool:
+    a, b = a.lower().split(",")[0].strip(), b.lower().split(",")[0].strip()
+    return a in b or b in a or difflib.SequenceMatcher(None, a, b).ratio() >= 0.75
 
 
 async def build_route(req: RouteReq) -> Route:

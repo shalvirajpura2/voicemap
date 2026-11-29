@@ -5,10 +5,10 @@ from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
-from . import config, dialog, instructions, routing, store
+from . import config, dialog, geo, instructions, routing, store
 from .maps import tiles
 from .providers import stt, tts
-from .schemas import (GeocodeReq, GeocodeResp, Health, Route, RouteReq, RouteTextResp, SttResp,
+from .schemas import (GeocodeReq, GeocodeResp, Health, Route, RouteReq, RouteTextResp, StepText, SttResp,
                       TtsReq, TurnReq, TurnResp, WhereReq, WhereResp)
 
 app = FastAPI(title="VoiceMap")
@@ -46,7 +46,7 @@ async def geocode(req: GeocodeReq):
 
 @app.post("/api/route", response_model=Route, response_model_by_alias=True)
 async def route(req: RouteReq):
-    r = await routing.build_route(req)
+    r = await _from_warm(req) or await routing.build_route(req)
     store.put(r)
     return r
 
@@ -87,26 +87,42 @@ async def text_to_speech(req: TtsReq):
     return Response(audio, media_type="audio/wav")
 
 
-_warming: set = set()
+# while the user says "haan", the offered route is already being built
+_warm: dict = {}  # (dest lat, dest lon) -> (RouteReq, task)
 
 
-async def _warm(req: RouteReq):
+def _key(c) -> tuple:
+    return (round(c.lat, 4), round(c.lon, 4))
+
+
+async def _from_warm(req: RouteReq):
+    req0, task = _warm.pop(_key(req.destination), (None, None))
+    if not task or req.mode == "foot" or req0.mode == "foot":
+        return None
+    if geo.haversine((req.origin.lat, req.origin.lon), (req0.origin.lat, req0.origin.lon)) > 300:
+        return None
     try:
-        await routing.build_route(req)
+        r = await task
     except Exception:
-        pass
-    finally:
-        _warming.discard(asyncio.current_task())
+        return None
+    r.mode = req.mode
+    if req.lang != req0.lang:
+        by_i = {s.i: s for s in r.steps}
+        for x in await instructions.rephrase(r, req.lang):
+            by_i[x["i"]].text = StepText(**x["text"])
+    return r
 
 
 @app.post("/api/turn", response_model=TurnResp, response_model_by_alias=True)
 async def turn(req: TurnReq):
     resp = await dialog.handle(req)
-    # while the user says "haan", build the offered route so overpass is cached by confirm time
     offered = next((a.candidates for a in resp.actions if getattr(a, "type", "") == "set_candidates"), None)
     if offered and req.position:
-        warm = RouteReq(origin=req.position, destination=offered[0], lang=req.settings_lang)
-        _warming.add(asyncio.create_task(_warm(warm)))
+        lang = resp.reply.lang if resp.reply else req.settings_lang
+        _warm.clear()  # only the latest offer matters
+        for c in offered[:2]:
+            w = RouteReq(origin=req.position, destination=c, lang=lang)
+            _warm[_key(c)] = (w, asyncio.create_task(routing.build_route(w)))
     return resp
 
 
