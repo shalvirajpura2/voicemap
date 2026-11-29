@@ -6,3 +6,7 @@ node_modules/
 .venv/
 .claude/
 cloudflared.exe
+
+# planning notes stay local
+PLAN.md
+docs/
