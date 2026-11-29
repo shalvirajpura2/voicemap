@@ -1,18 +1,60 @@
 /* Owner: agent E. High contrast, dark by default (night riding), large type. */
-:root { --bg: #0b0f14; --fg: #f4f7fa; --muted: #9aa7b4; --accent: #22c55e; --warn: #f59e0b; --off: #ef4444; }
+:root {
+  --bg: #0b0f14; --panel: #111827; --line: #334155; --fg: #f4f7fa; --muted: #b6c2cf;
+  --accent: #22c55e; --route: #38bdf8; --warn: #f59e0b; --off: #ef4444; --heard: #60a5fa;
+  --gap: max(12px, env(safe-area-inset-left));
+}
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font-family: system-ui, sans-serif; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--fg); font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif; }
+
+/* portrait: map on top 55%, card below */
 #map { position: absolute; inset: 0 0 45% 0; }
-#card { position: absolute; left: 0; right: 0; bottom: 0; height: 45%; padding: 24px; display: flex; gap: 20px; align-items: center; }
-#arrow { font-size: 72px; line-height: 1; }
-#instruction { font-size: 28px; font-weight: 700; }
-#sub { font-size: 20px; color: var(--muted); margin-top: 8px; }
-#chips { position: absolute; top: 12px; left: 12px; display: flex; gap: 6px; flex-wrap: wrap; }
-.chip { background: #111827cc; border: 1px solid #334155; padding: 4px 10px; border-radius: 999px; font-size: 14px; }
-.chip.ok { border-color: var(--accent); } .chip.warn { border-color: var(--warn); } .chip.off { border-color: var(--off); }
+#card {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 45%;
+  padding: 20px var(--gap) calc(20px + env(safe-area-inset-bottom));
+  display: flex; gap: 20px; align-items: center;
+  background: var(--bg); border-top: 3px solid var(--route);
+}
+#arrow { flex: none; font-size: clamp(64px, 18vw, 112px); line-height: 1; font-weight: 800; color: var(--route); min-width: 1.1em; text-align: center; }
+#instruction { font-size: clamp(28px, 7vw, 40px); font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }
+#sub { font-size: clamp(20px, 5vw, 26px); color: var(--muted); margin-top: 10px; }
+
+/* landscape phone: map left, card right */
+@media (orientation: landscape) and (max-height: 560px) {
+  #map { inset: 0 42% 0 0; }
+  #card { top: 0; left: auto; width: 42%; height: auto; flex-direction: column; justify-content: center; text-align: center; border-top: 0; border-left: 3px solid var(--route); }
+  #instruction { font-size: clamp(24px, 4vw, 34px); }
+}
+
+#chips { position: absolute; top: calc(12px + env(safe-area-inset-top)); left: var(--gap); right: 72px; display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { background: #0b0f14e6; border: 2px solid var(--line); padding: 4px 12px; border-radius: 999px; font-size: 15px; font-weight: 600; }
+.chip.ok { border-color: var(--accent); } .chip.warn { border-color: var(--warn); } .chip.off { border-color: var(--off); color: var(--muted); }
+.chip.chiku { text-transform: lowercase; }
+.chip.chiku::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; background: var(--muted); vertical-align: 1px; }
+.chip.chiku.listening { border-color: var(--accent); } .chip.chiku.listening::before { background: var(--accent); }
+.chip.chiku.heard { border-color: var(--heard); } .chip.chiku.heard::before { background: var(--heard); }
+.chip.chiku.thinking { border-color: var(--warn); } .chip.chiku.thinking::before { background: var(--warn); animation: pulse 0.9s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) { .chip.chiku.thinking::before { animation: none; } }
+
 #start { position: absolute; left: 50%; bottom: 8%; transform: translateX(-50%); font-size: 28px; padding: 18px 56px; border-radius: 999px; border: 0; background: var(--accent); color: #04130a; font-weight: 800; }
 #start[hidden] { display: none; }
-#settings-open { position: absolute; top: 12px; right: 12px; font-size: 22px; background: #111827cc; color: var(--fg); border: 1px solid #334155; border-radius: 10px; padding: 6px 10px; }
-dialog { background: #111827; color: var(--fg); border: 1px solid #334155; border-radius: 12px; }
-dialog label { display: block; margin: 12px 0; font-size: 18px; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+#settings-open { position: absolute; top: calc(12px + env(safe-area-inset-top)); right: var(--gap); min-width: 48px; min-height: 48px; font-size: 22px; background: #0b0f14e6; color: var(--fg); border: 2px solid var(--line); border-radius: 12px; }
+dialog { background: var(--panel); color: var(--fg); border: 2px solid var(--line); border-radius: 14px; max-width: calc(100vw - 32px); }
+dialog label { display: block; margin: 14px 0; font-size: 18px; }
+select, button { font: inherit; }
+:focus-visible { outline: 3px solid var(--warn); outline-offset: 3px; }
+
+/* map overlays */
+.vm-user { width: 30px; height: 30px; }
+.vm-user::before { content: ""; position: absolute; inset: 0; background: var(--route); clip-path: polygon(50% 0, 100% 100%, 50% 75%, 0 100%); filter: drop-shadow(0 0 2px #000); }
+.vm-pin { display: flex; align-items: center; gap: 6px; pointer-events: none; }
+.vm-pin .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--warn); border: 2px solid #000; }
+.vm-pin .label { font-size: 13px; font-weight: 700; color: var(--fg); background: #0b0f14d9; padding: 2px 6px; border-radius: 6px; white-space: nowrap; }
+
+/* sim panel, only shown with ?sim=1 */
+#sim { position: absolute; right: var(--gap); top: calc(70px + env(safe-area-inset-top)); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; max-width: min(320px, calc(100vw - 24px)); padding: 8px 10px; background: #0b0f14e6; border: 2px dashed var(--warn); border-radius: 12px; font-size: 14px; }
+#sim[hidden] { display: none; }
+#sim button { min-height: 40px; min-width: 64px; border-radius: 10px; border: 2px solid var(--line); background: var(--panel); color: var(--fg); font-weight: 700; }
+#sim input[type="range"] { width: 110px; vertical-align: middle; accent-color: var(--warn); }
+#sim-scn { color: var(--warn); }
