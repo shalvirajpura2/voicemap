@@ -7,9 +7,11 @@ from . import llm
 
 SARVAM_URL = "https://api.sarvam.ai/text-to-speech"
 TIMEOUT = 4.0
-# bulbul:v2 now returns 400 "deprecated"; the speaker below is a bulbul:v3 voice
-MODEL = "bulbul:v3" if config.SARVAM_TTS_MODEL == "bulbul:v2" else config.SARVAM_TTS_MODEL
-SPEAKER = "priya"  # one voice so chiku sounds the same in every language
+# speakers are per model (a mismatch is a 400). bulbul:v2 is deprecated, so unknown ids fall back to v4-flash
+SPEAKERS = {"bulbul:v4-flash": {"en": "simran_en_conversation", "hi": "ritu_hi_conversation",
+                                "gu": "pooja_gu_conversational"},
+            "bulbul:v3": {"en": "priya", "hi": "priya", "gu": "priya"}}
+MODEL = config.SARVAM_TTS_MODEL if config.SARVAM_TTS_MODEL in SPEAKERS else "bulbul:v4-flash"
 LANG_CODE = {"en": "en-IN", "hi": "hi-IN", "gu": "gu-IN"}
 MAX = 500
 _cache: "OrderedDict[tuple, bytes]" = OrderedDict()
@@ -25,7 +27,7 @@ async def synthesize(text: str, lang: str) -> bytes:
     r = await llm.http().post(SARVAM_URL, timeout=TIMEOUT,
                               headers={"api-subscription-key": config.SARVAM_API_KEY},
                               json={"text": text[:2500], "language_code": LANG_CODE[lang],
-                                    "model": MODEL, "speaker": SPEAKER})
+                                    "model": MODEL, "speaker": SPEAKERS[MODEL][lang]})
     r.raise_for_status()
     wav = base64.b64decode(r.json()["audios"][0])
     _cache[key] = wav

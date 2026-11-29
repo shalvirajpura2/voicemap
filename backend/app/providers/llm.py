@@ -24,10 +24,11 @@ async def gemini(system: str, parts: list, schema: dict, timeout: float) -> dict
     body = {
         "contents": [{"role": "user", "parts": parts}],
         "generationConfig": {"responseMimeType": "application/json", "responseSchema": schema,
-                             "temperature": 0,
-                             # thinking adds ~1 s; routing intents doesn't need it
-                             "thinkingConfig": {"thinkingBudget": 0}},
+                             "temperature": 0},
     }
+    # thinking adds latency; 2.5 takes a budget, 3.x rejects that and takes a level instead
+    body["generationConfig"]["thinkingConfig"] = ({"thinkingBudget": 0} if config.GEMINI_MODEL.startswith("gemini-2")
+                                                  else {"thinkingLevel": "minimal"})
     if system:
         body["systemInstruction"] = {"parts": [{"text": system}]}
     r = await http().post(GEMINI_URL.format(model=config.GEMINI_MODEL), json=body, timeout=timeout,

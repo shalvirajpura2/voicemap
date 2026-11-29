@@ -77,7 +77,7 @@ def test_tts_decodes_and_caches(mock, monkeypatch):
     assert run(tts.synthesize("आगे बाएँ", "hi")) == wav
     assert len(seen) == 1
     body = json.loads(seen[0].content)
-    assert body["language_code"] == "hi-IN" and body["model"] == tts.MODEL and body["speaker"]
+    assert body["language_code"] == "hi-IN" and body["model"] == tts.MODEL and body["speaker"] == tts.SPEAKERS[tts.MODEL]["hi"]
     assert tts.MODEL != "bulbul:v2"
 
 
