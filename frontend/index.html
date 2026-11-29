@@ -3,60 +3,135 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b0f14">
-  <title>VoiceMap</title>
+  <meta name="theme-color" content="#0E1116">
+  <meta name="color-scheme" content="dark">
+  <title>chiku · voicemap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Hind+Vadodara:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
   <link rel="stylesheet" href="style.css">
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.wasm.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@ricky0123/vad-web@0.0.31/dist/bundle.min.js"></script>
 </head>
-<body>
-  <div id="map" aria-label="Map"></div>
+<body data-phase="IDLE">
+  <div id="app">
+    <main id="stage">
+      <div id="map" aria-label="map"></div>
 
-  <section id="card" aria-live="polite">
-    <div id="arrow" aria-hidden="true">↑</div>
-    <div>
-      <div id="instruction">Say where you want to go</div>
-      <div id="sub"></div>
-    </div>
-  </section>
+      <div id="top">
+        <div id="search" class="search">
+          <span id="q-icon" class="q-icon" aria-hidden="true"></span>
+          <input id="q" type="search" placeholder="where to?" autocomplete="off" enterkeyhint="search"
+            role="combobox" aria-label="where to?" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg">
+          <button id="q-clear" class="q-clear" type="button" aria-label="clear search"></button>
+          <ul id="sugg" class="sugg" role="listbox" aria-label="places" hidden></ul>
+          <p id="sugg-note" class="sugg-note" hidden></p>
+        </div>
+        <button id="settings-open" class="round" type="button" aria-label="settings"></button>
+      </div>
 
-  <div id="chips" role="status">
-    <span class="chip" data-key="mic">🎙 off</span>
-    <span class="chip" data-key="gps">GPS –</span>
-    <span class="chip" data-key="stt">STT –</span>
-    <span class="chip" data-key="maps">Map –</span>
+      <nav id="rail" aria-label="map controls">
+        <div class="rail-group">
+          <button id="ctl-in" type="button" aria-label="zoom in" title="zoom in"></button>
+          <button id="ctl-out" type="button" aria-label="zoom out" title="zoom out"></button>
+        </div>
+        <button id="ctl-overview" class="solo" type="button" aria-label="see the whole route" title="see the whole route"></button>
+        <div class="rail-group">
+          <button id="ctl-mic" class="toggle mic" type="button" aria-pressed="false"></button>
+          <button id="ctl-voice" class="toggle voice" type="button" aria-pressed="false"></button>
+        </div>
+      </nav>
+      <button id="ctl-recenter" class="recenter" type="button" aria-label="recenter on me" hidden></button>
+
+      <div id="sim" class="sim" hidden role="group" aria-label="simulator">
+        <span class="sim-tag">sim</span>
+        <button id="sim-play" type="button" aria-label="play or pause the simulated drive">pause</button>
+        <input id="sim-speed" type="range" min="5" max="100" step="5" value="30" aria-label="sim speed">
+        <output id="sim-speed-val" for="sim-speed">30 km/h</output>
+        <span id="sim-scn" class="sim-scn"></span>
+      </div>
+    </main>
+
+    <aside id="panel">
+      <section id="card" data-kind="chat">
+        <div class="card-top">
+          <div id="presence" class="presence" data-state="off" aria-label="chiku resting">
+            <span class="wave" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="who">chiku</span>
+            <span id="presence-state" class="state">resting</span>
+          </div>
+          <div id="chips" class="chips"></div>
+        </div>
+        <div class="maneuver">
+          <div id="arrow" class="glyph" aria-hidden="true"></div>
+          <div class="lines">
+            <div id="dist" class="dist" aria-hidden="true" hidden></div>
+            <p id="instruction" aria-live="polite">say where you want to go</p>
+          </div>
+        </div>
+        <p id="sub" class="sub"></p>
+        <p id="caption" class="caption" hidden></p>
+      </section>
+
+      <section id="trip" class="trip" hidden aria-label="your trip">
+        <div class="route-line">
+          <span class="ends" aria-hidden="true"><i class="a"></i><i class="line"></i><i class="b"></i></span>
+          <span class="names">
+            <span class="from"><span class="k">from</span> <span id="trip-from">your location</span></span>
+            <span class="to"><span class="k">to</span> <span id="trip-to">destination</span></span>
+          </span>
+        </div>
+        <div class="trip-meta">
+          <span class="stat"><b id="trip-left">–</b><small id="trip-time"></small></span>
+          <span id="trip-eta" class="eta"></span>
+          <button id="trip-end" class="end" type="button" aria-label="end trip"></button>
+        </div>
+      </section>
+
+      <section id="sheet" class="sheet" hidden aria-label="did you mean">
+        <h2>tap one, or just say it</h2>
+        <div id="sheet-list" class="sheet-list"></div>
+        <button id="sheet-cancel" class="text-btn" type="button">none of these</button>
+      </section>
+    </aside>
   </div>
 
-  <button id="start" aria-label="Start VoiceMap">Start</button>
+  <div id="welcome">
+    <div class="welcome-inner">
+      <h1 class="wordmark">chiku<span class="dot" aria-hidden="true"></span></h1>
+      <p class="also" aria-hidden="true"><span lang="hi">चीकू</span> · <span lang="gu">ચીકુ</span></p>
+      <p id="welcome-line" class="line">just say where you want to go</p>
+      <div class="langs" role="radiogroup" aria-label="language">
+        <button class="lang" type="button" role="radio" data-lang="en" lang="en" aria-checked="true">english</button>
+        <button class="lang" type="button" role="radio" data-lang="hi" lang="hi" aria-checked="false">हिन्दी</button>
+        <button class="lang" type="button" role="radio" data-lang="gu" lang="gu" aria-checked="false">ગુજરાતી</button>
+      </div>
+      <button id="start" type="button" aria-label="start chiku"><span id="start-label">start</span></button>
+      <p id="welcome-hint" class="hint">rather type? the search bar works too</p>
+    </div>
+  </div>
 
-  <dialog id="settings" aria-label="Settings">
-    <label>Language
+  <dialog id="settings" aria-label="settings">
+    <h2>settings</h2>
+    <label class="field"><span>language</span>
       <select id="set-lang">
-        <option value="en">English</option>
+        <option value="en">english</option>
         <option value="hi">हिन्दी</option>
         <option value="gu">ગુજરાતી</option>
       </select>
     </label>
-    <label>Mode
+    <label class="field"><span>riding</span>
       <select id="set-mode">
-        <option value="car">Car</option>
-        <option value="two_wheeler">Two-wheeler</option>
-        <option value="foot">Walk</option>
+        <option value="car">car</option>
+        <option value="two_wheeler">two-wheeler</option>
+        <option value="foot">on foot</option>
       </select>
     </label>
-    <label><input type="checkbox" id="set-passengers"> Passengers on board</label>
-    <button id="settings-close">Done</button>
+    <label class="check"><input type="checkbox" id="set-passengers"> <span>passengers on board</span></label>
+    <button id="settings-close" class="primary" type="button">done</button>
   </dialog>
-  <button id="settings-open" aria-label="Settings">⚙</button>
-
-  <div id="sim" hidden role="group" aria-label="simulator">
-    <button id="sim-play" type="button" aria-label="play or pause the simulated drive">pause</button>
-    <label>speed <input id="sim-speed" type="range" min="5" max="100" step="5" value="30"></label>
-    <output id="sim-speed-val" for="sim-speed">30 km/h</output>
-    <span id="sim-scn"></span>
-  </div>
 
   <script type="module" src="js/main.js"></script>
 </body>
