@@ -196,8 +196,13 @@ def test_rephrase_keys_and_language():
     assert "અને તરત જ જમણે" in out[1]["text"]["approach"]
 
 
-def test_polish_without_llm_keeps_templates():
-    r = demo_route()  # llm stub raises in this branch
+def test_polish_without_llm_keeps_templates(monkeypatch):
+    from app.providers import llm
+
+    async def down(*a, **k):
+        raise llm.LLMUnavailable()
+    monkeypatch.setattr(llm, "json_complete", down)
+    r = demo_route()
     assert asyncio.run(instructions.polish(r, "en")) == r
 
 

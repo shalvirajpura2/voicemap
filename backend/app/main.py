@@ -66,7 +66,11 @@ async def where(req: WhereReq):
 async def speech_to_text(audio: UploadFile = File(...), lang_hint: str = Form("en")):
     if config.STT == "browser":
         raise KeyNotSet("stt")
-    text, lang = await stt.transcribe(await audio.read(), lang_hint)
+    try:
+        text, lang = await stt.transcribe(await audio.read(), lang_hint)
+    except Exception as e:
+        # 502 = this one failed, try again later (503 means no key at all)
+        raise HTTPException(502, f"stt failed: {type(e).__name__}")
     return SttResp(text=text, lang=lang, provider=config.STT)
 
 
@@ -74,7 +78,11 @@ async def speech_to_text(audio: UploadFile = File(...), lang_hint: str = Form("e
 async def text_to_speech(req: TtsReq):
     if config.TTS == "browser":
         raise KeyNotSet("tts")
-    return Response(await tts.synthesize(req.text, req.lang), media_type="audio/wav")
+    try:
+        audio = await tts.synthesize(req.text, req.lang)
+    except Exception as e:
+        raise HTTPException(502, f"tts failed: {type(e).__name__}")
+    return Response(audio, media_type="audio/wav")
 
 
 @app.post("/api/turn", response_model=TurnResp, response_model_by_alias=True)

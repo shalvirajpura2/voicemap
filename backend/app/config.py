@@ -32,9 +32,9 @@ FRONTEND_DIR = env("FRONTEND_DIR", str(Path(__file__).resolve().parents[2] / "fr
 USER_AGENT = "VoiceMap-prototype/0.1"
 LANGS = ["en", "hi", "gu"]
 
-# Pinned model IDs (agent C verifies these against current docs)
-SARVAM_STT_MODEL = "saarika:v2.5"
-SARVAM_TTS_MODEL = "bulbul:v2"
+# pinned model ids, checked live on 29 nov
+SARVAM_STT_MODEL = "saaras:v4"
+SARVAM_TTS_MODEL = "bulbul:v4-flash"  # v2 is deprecated (400)
 GEMINI_MODEL = "gemini-3.5-flash-lite"  # ~1 s json intents; 2.5-flash took ~5 s
 
 
