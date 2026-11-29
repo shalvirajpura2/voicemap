@@ -26,6 +26,8 @@ def map_maneuver(m: str):
         typ, mod = "uturn", None
     if typ == "uturn":
         mod = None
+    if typ == "turn" and mod == "straight":
+        typ = "continue"
     return typ, mod.replace("-", " ") if mod else None
 
 

@@ -37,7 +37,7 @@ def build(provider, name="shivranjani", monkeypatch=None, responses=None):
     ("roundabout-right", ("roundabout", "right")), ("merge", ("merge", None)), ("arrive", ("arrive", None)),
     ("new-name-straight", ("continue", "straight")), ("end-of-road-left", ("turn", "left")),
     ("on-ramp-slight-right", ("ramp", "slight right")), ("continue-uturn", ("uturn", None)),
-    ("exit-rotary-right", ("roundabout", "right")), ("weird-thing", ("continue", None)),
+    ("exit-rotary-right", ("roundabout", "right")), ("turn-straight", ("continue", "straight")), ("weird-thing", ("continue", None)),
 ])
 def test_map_maneuver(raw, want):
     assert routing.map_maneuver(raw) == want
