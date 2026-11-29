@@ -60,7 +60,7 @@ GU_MARK = {"che", "chhe", "chhu", "chu", "chhiye", "ketlu", "ketli", "ketlo", "j
 HI_MARK = {"hai", "hoon", "hu", "hain", "kitna", "kitni", "kya", "kahan", "kaha", "sahi", "jaana", "jana",
            "nahi", "nahin", "haan", "mujhe", "mein", "raste", "rasta", "pe", "par", "kab", "kidhar", "aage",
            "agla", "phir", "dobara", "theek", "thik", "band", "batao", "hum", "chahiye", "aas", "paas", "kaun",
-           "wala", "karo", "bolo", "le", "chalo", "door", "der", "galat"}
+           "wala", "karo", "bolo", "le", "chalo", "door", "der", "galat", "jao", "jaao", "raho", "ruko"}
 
 
 def detect_lang(text: str, stt_lang: str, settings_lang: str) -> str:
