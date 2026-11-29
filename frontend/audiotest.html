@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VoiceMap audio test</title>
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.wasm.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@ricky0123/vad-web@0.0.31/dist/bundle.min.js"></script>
+  <style>
+    :root { --bg: #0b0f14; --fg: #e8eef5; --mute: #8a97a6; --line: #223040; --ok: #3ddc84; --warn: #ffb020; --bad: #ff5c5c; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px; background: var(--bg); color: var(--fg); font: 15px/1.4 system-ui, sans-serif; }
+    h1 { font-size: 20px; margin: 0 0 12px; }
+    #start { width: 100%; padding: 28px; font-size: 26px; border-radius: 16px; border: 0; background: var(--ok); color: #04210f; font-weight: 700; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; align-items: center; }
+    button, select { font: inherit; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: #141c26; color: var(--fg); }
+    label { display: inline-flex; gap: 6px; align-items: center; }
+    #state { font-size: 22px; font-weight: 700; padding: 12px; border-radius: 12px; background: #141c26; }
+    #state.speech { color: var(--warn); } #state.ducked { color: var(--bad); } #state.talking { color: var(--ok); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+    section { border: 1px solid var(--line); border-radius: 12px; padding: 10px; min-width: 0; }
+    section h2 { font-size: 14px; color: var(--mute); margin: 0 0 6px; font-weight: 600; }
+    ol { list-style: none; margin: 0; padding: 0; max-height: 260px; overflow: auto; font: 13px/1.5 ui-monospace, monospace; overflow-wrap: anywhere; }
+    .t { color: var(--mute); }
+  </style>
+</head>
+<body>
+  <h1>audio test</h1>
+  <button id="start">start</button>
+
+  <div class="row">
+    <label>lang <select id="lang"><option value="en">en</option><option value="hi">hi</option><option value="gu">gu</option></select></label>
+    <label>phase <select id="phase"><option>IDLE</option><option>AWAITING_CONFIRM</option><option selected>NAVIGATING</option></select></label>
+    <label><input type="checkbox" id="passengers"> passengers on board</label>
+    <label><input type="checkbox" id="webspeech"> force web speech</label>
+    <label><input type="checkbox" id="browsertts"> force browser tts</label>
+    <label><input type="checkbox" id="bike"> bike preset</label>
+  </div>
+  <div class="row">
+    <button id="long">play long sentence</button>
+    <button id="urgent">urgent line</button>
+    <button id="stop">stop</button>
+    <button id="ding">ding</button>
+    <button id="tick">tick on/off</button>
+    <button id="err">error tone</button>
+    <button id="clear">clear logs</button>
+  </div>
+
+  <div id="state" role="status">not started</div>
+
+  <div class="grid">
+    <section><h2>vad + duck (latency = speech:start to gain change)</h2><ol id="log-duck"></ol></section>
+    <section><h2>transcripts</h2><ol id="log-tr"></ol></section>
+    <section><h2>gate</h2><ol id="log-gate"></ol></section>
+    <section><h2>speaker + status</h2><ol id="log-spk"></ol></section>
+  </div>
+
+  <script type="module" src="js/audiotest.js"></script>
+</body>
+</html>
