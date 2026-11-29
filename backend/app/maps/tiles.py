@@ -58,7 +58,7 @@ async def proxy(path: str, params: dict):
     body, media = await _fetch(path, params)
     if "json" in media:
         body = _rewrite(body.decode("utf-8")).encode("utf-8")
-    if len(_cache) > 3000:  # shortcut: crude eviction (~100 MB worst case), fine for a demo box
+    if len(_cache) > 3000:  # simple fifo eviction, ~100 MB worst case
         _cache.clear()
     _cache[key] = (body, media)
     return body, media

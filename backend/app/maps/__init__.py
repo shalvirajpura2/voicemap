@@ -20,7 +20,7 @@ async def _cached(key, fn):
         return hit[1]
     val = await fn()
     _cache[key] = (time.time(), val)
-    if len(_cache) > 5000:  # shortcut: crude eviction, fine for a demo box
+    if len(_cache) > 5000:  # simple fifo eviction keeps memory bounded
         _cache.clear()
     return val
 

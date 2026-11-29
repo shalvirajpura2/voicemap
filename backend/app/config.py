@@ -29,7 +29,7 @@ OLLAMA_MODEL = env("OLLAMA_MODEL", "qwen2.5:7b")
 DEFAULT_CITY = env("DEFAULT_CITY", "Ahmedabad")
 FRONTEND_DIR = env("FRONTEND_DIR", str(Path(__file__).resolve().parents[2] / "frontend"))
 
-USER_AGENT = "VoiceMap-prototype/0.1"
+USER_AGENT = "VoiceMap/1.0"
 LANGS = ["en", "hi", "gu"]
 
 # pinned model ids, checked live on 29 nov

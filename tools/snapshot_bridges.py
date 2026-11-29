@@ -20,7 +20,7 @@ q = f'[out:json][timeout:180];way({s},{w},{n},{e})[highway~"^({ROADS})$"][bridge
 for url in MIRRORS:
     try:
         req = urllib.request.Request(url, data=urllib.parse.urlencode({"data": q}).encode(),
-                                     headers={"User-Agent": "VoiceMap-prototype/0.1"})
+                                     headers={"User-Agent": "VoiceMap/1.0"})
         data = json.load(urllib.request.urlopen(req, timeout=200))
         break
     except Exception as ex:
