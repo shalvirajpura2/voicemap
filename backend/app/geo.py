@@ -1,4 +1,5 @@
 """Pure geometry helpers (PLAN §5.1). Owner: agent A. Points are (lat, lon) tuples."""
+import bisect
 import math
 
 R = 6371008.8
@@ -88,3 +89,12 @@ def simplify(geometry, tol_m: float):
             keep[idx] = True
             stack += [(s, idx), (idx, e)]
     return [p for p, k in zip(pts, keep) if k]
+
+
+def point_at(geometry, cum_m, at_m):
+    """-> (lat, lon, seg_i) at distance at_m along the line"""
+    i = max(0, min(bisect.bisect_right(cum_m, at_m) - 1, len(geometry) - 2))
+    seg = cum_m[i + 1] - cum_m[i]
+    t = 0.0 if seg <= 0 else max(0.0, min(1.0, (at_m - cum_m[i]) / seg))
+    a, b = geometry[i], geometry[i + 1]
+    return a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1]), i
