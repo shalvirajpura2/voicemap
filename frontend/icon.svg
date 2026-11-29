@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="VoiceMap">
+  <rect width="512" height="512" rx="112" fill="#0E1116"/>
+  <path d="M256 72c-84 0-150 64-150 146 0 104 150 222 150 222s150-118 150-222c0-82-66-146-150-146z" fill="#F5A524"/>
+  <g fill="#0E1116">
+    <rect x="203" y="184" width="22" height="64" rx="11"/>
+    <rect x="245" y="160" width="22" height="112" rx="11"/>
+    <rect x="287" y="184" width="22" height="64" rx="11"/>
+  </g>
+</svg>

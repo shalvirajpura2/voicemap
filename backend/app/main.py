@@ -13,6 +13,15 @@ from .schemas import (GeocodeReq, GeocodeResp, Health, Route, RouteReq, RouteTex
 
 app = FastAPI(title="VoiceMap")
 
+
+@app.middleware("http")
+async def _revalidate_frontend(request: Request, call_next):
+    resp = await call_next(request)
+    # without this browsers guess a cache time and keep running old js after an update
+    if not request.url.path.startswith("/api/"):
+        resp.headers.setdefault("Cache-Control", "no-cache")
+    return resp
+
 OPENFREEMAP_STYLE = "https://tiles.openfreemap.org/styles/dark"
 
 

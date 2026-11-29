@@ -23,6 +23,8 @@ function setPhase(p) {
 
 function say(text, lang, priority = speaker.PRIORITY.NORMAL) {
   if (!text) return null;
+  // before a trip the card is chiku's side of the conversation
+  if (s.phase !== 'NAVIGATING') hud.instruction(text, '', 'chiku');
   return speaker.say(text, { lang: lang || s.settings.lang, priority });
 }
 
