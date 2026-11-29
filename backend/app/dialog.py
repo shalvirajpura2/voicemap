@@ -4,14 +4,14 @@ import json
 import re
 import unicodedata
 
-from . import config, landmarks, routing, store
+from . import config, landmarks, maps, routing, store
 from .providers import llm
 from .schemas import (ActSetCandidates, ActSetLang, ActSetVerbosity, ActSetVoice, ActSimple, ActStartRoute, Candidate, LatLon,
                       Reply, TurnReq, TurnResp)
 
 INTENTS = ["set_destination", "confirm", "deny", "on_route_check", "next_turn", "flyover_which_way",
            "whats_around", "where_am_i", "eta", "repeat", "change_destination", "stop_navigation",
-           "set_language", "quiet", "mute_voice", "unmute_voice", "destination_info", "not_for_me", "unknown"]
+           "set_language", "quiet", "mute_voice", "unmute_voice", "destination_info", "other_landmark", "chat", "not_for_me", "unknown"]
 LLM_TIMEOUT = 2.5
 GPS_WEAK_M = 40
 ON_ROUTE_M = 30
@@ -162,6 +162,11 @@ MUTE = rx("be quiet", "quiet", "stop talking", "shut up", "silent", "silence", r
 UNMUTE = rx("unmute", "speak again", "talk again", "start talking", "voice on", "sound on", r"talk to me",
             r"(?:awaa?z|avaa?j) (?:chalu|on|shuru)\S*", r"bol\S* (?:chalu|shuru)\S*", r"wapas bolo",
             r"आवाज़? (?:चालू|ऑन)\S*", r"बोलना (?:शुरू|चालू)\S*", r"અવાજ ચાલુ\S*", r"બોલવાનું (?:ચાલુ|શરૂ)\S*")
+OTHER_LM = rx(r"(?:other|another|different|any|one more|some) (?:landmark|sign|marker|place to look)",
+              r"landmark", r"(?:koi )?(?:aur|dusr\S*|doosr\S*) (?:nishani|nishan|nishaani|landmark|jagah)",
+              r"(?:biju|bijo|biji) (?:koi )?(?:nishani|nishan|landmark)", r"nishani", r"nishaani",
+              r"(?:और|दूसर\S*) (?:निशानी|निशान|लैंडमार्क)", "निशानी", "लैंडमार्क",
+              r"(?:બીજુ|બીજું|બીજો|બીજી) (?:કોઈ )?(?:નિશાની|લેન્ડમાર્ક)", "નિશાની", "લેન્ડમાર્ક")
 DEST_INFO = rx(r"where (?:am i|are we) (?:going|headed|heading)", r"what(?:'?s| is) (?:my|the|our) destination",
                r"which (?:place|destination)", r"kaha+n? ja (?:rahe|raha|rahi)\S*", r"ky?a+n? ja(?:i|y)? ?(?:rahya|raheya|che|chhe|iye)\S*",
                r"manzil", r"destination (?:kya|kaun|shu|kai)\S*", "मंज़िल", "मंजिल", r"कहाँ जा रहे\S*", r"कहां जा रहे\S*",
@@ -209,7 +214,7 @@ def fast_path(text: str):
             return "whats_around", {"category": cat}
     if AROUND.search(t):
         return "whats_around", {"category": None}
-    for intent, pat in (("unmute_voice", UNMUTE), ("mute_voice", MUTE), ("destination_info", DEST_INFO),
+    for intent, pat in (("other_landmark", OTHER_LM), ("unmute_voice", UNMUTE), ("mute_voice", MUTE), ("destination_info", DEST_INFO),
                         ("where_am_i", WHERE), ("eta", ETA), ("flyover_which_way", FLYOVER),
                         ("on_route_check", ON_ROUTE), ("next_turn", NEXT), ("repeat", REPEAT), ("quiet", QUIET)):
         if pat.search(t):
@@ -282,6 +287,13 @@ T = {
     "unmuted": ("i'm back.", "मैं वापस आ गया।", "હું પાછો આવી ગયો."),
     "heading_to": ("we're heading to {name}. {d} to go, about {t}.", "हम {name} जा रहे हैं। {d} बाकी, लगभग {t}।",
                    "આપણે {name} જઈ રહ્યા છીએ. {d} બાકી, લગભગ {t}."),
+    "other_lm": ("sure, also look for {name} near the next turn.", "ज़रूर, अगले मोड़ के पास {name} भी दिखेगा।",
+                 "હા, આગળના વળાંક પાસે {name} પણ દેખાશે."),
+    "no_other_lm": ("that's the only clear landmark there. just {move} in {d}.",
+                    "वहाँ बस यही साफ़ निशानी है। {d} बाद {move}।", "ત્યાં બસ આ જ સાફ નિશાની છે. {d} પછી {move}."),
+    "help": ("i can tell you the next turn, a landmark to look for, how far it is, or what's nearby. just ask.",
+             "मैं अगला मोड़, कोई निशानी, कितना दूर है, या आसपास क्या है, बता सकता हूँ। बस पूछिए।",
+             "હું આગળનો વળાંક, કોઈ નિશાની, કેટલું દૂર છે, કે આજુબાજુ શું છે, કહી શકું. બસ પૂછો."),
     "quiet": ("okay, I'll only speak at the turns.", "ठीक है, अब सिर्फ़ मोड़ों पर ही बताया जाएगा।",
               "સારું, હવે ફક્ત વળાંક પર જ બોલીશ."),
 }
@@ -353,7 +365,14 @@ on a phone call, or singing? During IDLE or AWAITING_CONFIRM speech is addressed
 unrelated (a phone call, a song). During NAVIGATING, when unsure, addressed=false and intent=not_for_me,
 because a wrong answer is worse than silence while driving. If named is true the user called the
 assistant by name, so addressed=true.
-last_app_lines are the assistant's last spoken lines; a short reply right after a question is addressed."""
+last_app_lines are the assistant's last spoken lines; a short reply right after a question is addressed.
+Anything phrased to an assistant ("can you", "tell me", "kya tum", "bata", "kaho") about the trip, the road,
+landmarks, places or the assistant itself is addressed. other_landmark: the user wants a different landmark
+for the next turn. chat: thanks, greetings, "who are you" and other small talk aimed at the assistant; put a
+short warm reply (max 15 words, in lang, no directions, no numbers, never say a name) in slots.reply,
+written in Devanagari for hi and Gujarati script for gu.
+unknown: addressed to the assistant but nothing above fits, including things it can't do
+("play music", "call mummy" said to the assistant); never use not_for_me for those."""
 
 SCHEMA = {"type": "OBJECT", "required": ["intent", "slots", "lang", "addressed"], "properties": {
     "intent": {"type": "STRING", "enum": INTENTS},
@@ -361,7 +380,8 @@ SCHEMA = {"type": "OBJECT", "required": ["intent", "slots", "lang", "addressed"]
         "query": {"type": "STRING", "nullable": True},
         "choice": {"type": "INTEGER", "nullable": True},
         "category": {"type": "STRING", "nullable": True, "enum": ["fuel", "atm", "hospital", "toilets"]},
-        "lang": {"type": "STRING", "nullable": True, "enum": ["en", "hi", "gu"]}}},
+        "lang": {"type": "STRING", "nullable": True, "enum": ["en", "hi", "gu"]},
+        "reply": {"type": "STRING", "nullable": True}}},
     "lang": {"type": "STRING", "enum": ["en", "hi", "gu"]},
     "addressed": {"type": "BOOLEAN"}}}
 
@@ -583,8 +603,43 @@ async def b_dest_info(c: Ctx, intent: str):
     return c.resp(intent, text=t("heading_to", c.lang, name=name, d=dist(left, c.lang), t=duration(secs, c.lang)))
 
 
+async def b_other_landmark(c: Ctx, intent: str):
+    if r := _no_route(c, intent):
+        return r
+    ahead = [s for s in c.route.steps if s.at_m > c.p.at_m and s.type not in ("depart", "continue")]
+    if not ahead:
+        return c.resp(intent, "almost")
+    s = ahead[0]
+    used = (s.landmark.name if s.landmark else "").lower()
+    names = []
+    try:
+        found = await maps.nearby(round(s.lat, 4), round(s.lon, 4), 120, c.lang)
+        names += [p.name for p in sorted(found, key=lambda p: p.dist_m or 0) if p.name and p.kind in landmarks.KNOWN]
+    except Exception:
+        pass
+    names += [p.name for p in c.route.pois if p.name and abs(p.at_m - s.at_m) <= 150]
+    for n in names:
+        if n.lower() != used and difflib.SequenceMatcher(None, n.lower(), used).ratio() < 0.8:
+            return c.resp(intent, text=t("other_lm", c.lang, name=n))
+    return c.resp(intent, text=t("no_other_lm", c.lang, move=move_words(s, c.lang), d=dist(s.at_m - c.p.at_m, c.lang)))
+
+
+# small talk can be worded by the llm, but never with anything that sounds like a direction
+NOT_SMALLTALK = re.compile(r"\d|left|right|turn|straight|u-turn|metre|meter|km|बाए|बाएं|दाए|दाएं|मुड़|મીટર|ડાબ|જમણ|વળ|સીધ")
+
+
+async def b_chat(c: Ctx, intent: str):
+    line = (c.slots.get("reply") or "").strip()
+    if line and len(line) <= 140 and not NOT_SMALLTALK.search(line.lower()):
+        return c.resp(intent, text=line)
+    return c.resp(intent, "help")
+
+
 async def b_unknown(c: Ctx, intent: str):
-    return c.resp("unknown", "didnt_catch", followup=True)
+    if c.slots.get("misheard"):
+        return c.resp("unknown", "didnt_catch", followup=True)
+    # understood, just not something chiku does: say what it can, like a person would
+    return c.resp("unknown", "help", followup=True)
 
 
 BUILDERS = {"set_destination": b_destination, "change_destination": b_destination, "confirm": b_confirm,
@@ -592,6 +647,7 @@ BUILDERS = {"set_destination": b_destination, "change_destination": b_destinatio
             "flyover_which_way": b_flyover, "whats_around": b_around, "where_am_i": b_where, "eta": b_eta,
             "repeat": b_repeat, "stop_navigation": b_stop, "set_language": b_lang, "quiet": b_quiet,
             "mute_voice": b_mute, "unmute_voice": b_unmute, "destination_info": b_dest_info,
+            "other_landmark": b_other_landmark, "chat": b_chat,
             "unknown": b_unknown}
 
 
@@ -621,6 +677,7 @@ async def handle(req: TurnReq) -> TurnResp:
         except llm.LLMUnavailable:
             if hit is None:
                 intent = "not_for_me" if req.phase == "NAVIGATING" and not named else "unknown"
+                slots = {"misheard": True}
 
     if intent == "not_for_me":
         return TurnResp(intent="not_for_me")

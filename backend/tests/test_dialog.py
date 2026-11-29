@@ -305,3 +305,27 @@ def test_turn_endpoint_round_trip(fakes):
     r = client.post("/api/turn", json={"text": "kitna door hai", "phase": "NAVIGATING", "route_id": "r1",
                                        "progress": prog(at_m=2000).model_dump()}).json()
     assert r["intent"] == "eta" and r["reply"]["lang"] == "hi"
+
+
+def test_other_landmark_names_a_different_place(monkeypatch):
+    from app import maps
+    from app.maps.base import Place
+    from app.schemas import Landmark
+    ahead = [s for s in ROUTE.steps if s.at_m > prog().at_m and s.type not in ("depart", "continue")]
+    used = "HP Petrol Pump"
+    monkeypatch.setattr(ahead[0], "landmark", Landmark(name=used, kind="fuel", lat=23.0, lon=72.5, side="right",
+                                                       position="before", dist_m=20))
+
+    async def nearby(*a, **k):
+        return [Place(name=used, kind="fuel", dist_m=10), Place(name="Shiv Mandir", kind="place_of_worship", dist_m=40)]
+    monkeypatch.setattr(maps, "nearby", nearby)
+    r = turn("can you give me any other landmark")
+    assert r.intent == "other_landmark" and "Shiv Mandir" in r.reply.text
+
+
+def test_small_talk_never_carries_directions(fakes):
+    set_llm, _ = fakes
+    set_llm({"intent": "chat", "slots": {"reply": "always happy to ride with you."}, "lang": "en", "addressed": True})
+    assert turn("thank you yaar").reply.text == "always happy to ride with you."
+    set_llm({"intent": "chat", "slots": {"reply": "turn left in 200 metres"}, "lang": "en", "addressed": True})
+    assert "next turn" in turn("thanks").reply.text  # falls back to the help line
