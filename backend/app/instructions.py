@@ -1,4 +1,6 @@
 """Step text in en/hi/gu (PLAN §5.5). Owner: agent B."""
+import asyncio
+import json
 import re
 from typing import Optional
 
@@ -74,7 +76,7 @@ T = {
         "lm_pre": {"before": "after the {X} {S}, ", "after": "just before the {X} {S}, ",
                    "at": "at the {X} {S}, "},
         "lm_app": {"before": ", just after the {X}", "after": ", just before the {X}",
-                   "at": ", right at the {X}"},
+                   "at": ", at the {X}"},
         "bridge": {"up": "go up the flyover",
                    "below": "stay below on the service road, don't take the flyover"},
         "then": "Then {B}.",
@@ -139,7 +141,7 @@ T = {
         "prepare": "{D} પછી, {L}{A}.",
         "approach": "{L}હવે {A}{C}.",
         "now": "{A}{C}.",
-        "chain": ", પછી તરત {X}",
+        "chain": ", અને તરત જ {X}",
         "lm_pre": {"before": "{S} {X} પછી ", "after": "{S} {X} પહેલાં ", "at": "{S} {X} પાસે "},
         "lm_app": {"before": "{X} પછી તરત, ", "after": "{X} પહેલાં જ, ", "at": "{X} પાસે જ, "},
         "bridge": {"up": "ફ્લાયઓવર ઉપર ચઢી જાઓ",
@@ -284,16 +286,106 @@ def render(step: Step, next_step, lang: str, dist_m: Optional[float] = None) -> 
         return _fallback(step, lang)
 
 
-def validate(polished: str, step: Step, lang: str, stage: str) -> bool:
+# direction / side / flyover facts; a polished line must keep every one its template has
+FACTS = {
+    "en": {"left": ["left"], "right": ["right"], "straight": ["straight"],
+           "uturn": ["u-turn", "u turn", "uturn"], "up": ["up"], "below": ["below"]},
+    "hi": {"left": ["बाएं", "बाईं", "बायें", "बाई", "बाए", "बाये"],
+           "right": ["दाएं", "दाईं", "दायें", "दाई", "दाए", "दाये"],
+           "straight": ["सीधे", "सीधा"], "uturn": ["यू-टर्न", "यू टर्न", "यूटर्न"],
+           "up": ["ऊपर"], "below": ["नीचे"]},
+    "gu": {"left": ["ડાબે", "ડાબી", "ડાબા"], "right": ["જમણે", "જમણી", "જમણા"],
+           "straight": ["સીધા", "સીધો", "સીધું", "સીધે"], "uturn": ["યુ-ટર્ન", "યુ ટર્ન", "યૂ-ટર્ન"],
+           "up": ["ઉપર"], "below": ["નીચે"]},
+}
+NUM_WORDS = ["डेढ़", "ढाई", "દોઢ", "અઢી"]
+BANNED = re.compile(r"chiku|chikoo|cheeku|voicemap|चीकू|चिकू|ચીકુ|ચિકુ", re.I)
+STAGES = {"prepare": "prepare", "approach": "approach", "now": "now", "continue": "continue_"}
+
+
+def _facts(text: str, lang: str) -> set:
+    text = text.lower().replace("ँ", "ं")  # chandrabindu vs anusvara, both are fine
+    if lang == "en":
+        return {k for k, forms in FACTS[lang].items()
+                if any(re.search(r"\b" + re.escape(f) + r"\b", text) for f in forms)}
+    return {k for k, forms in FACTS[lang].items() if any(f in text for f in forms)}
+
+
+def validate(polished: str, step: Step, lang: str, stage: str, template: Optional[str] = None) -> bool:
     """A polished line must keep the direction word, landmark name and distance number."""
-    raise NotImplementedError("instructions.validate")
+    lang = lang if lang in T else "en"
+    if template is None:
+        template = getattr(render(step, None, lang), STAGES.get(stage, stage), None)
+    if not isinstance(polished, str) or not polished.strip() or not template:
+        return False
+    p = polished.strip()
+    if BANNED.search(p) or len(p.split()) > max(25, len(template.split()) + 6):
+        return False
+    if not _facts(template, lang) <= _facts(p, lang):
+        return False
+    name = (step.landmark.name if step.landmark else "").strip().lower()
+    if name and name in template.lower() and name not in p.lower():
+        return False
+    if stage == "prepare":
+        nums = re.findall(r"\d+(?:\.\d+)?", template) + [w for w in NUM_WORDS if w in template]
+        if any(not re.search(rf"(?<![\d.]){re.escape(n)}(?![\d])", p) if n[0].isdigit() else n not in p
+               for n in nums):
+            return False
+    return True
+
+
+LANG_NAMES = {"en": "Indian English", "hi": "Hindi (Devanagari script)", "gu": "Gujarati (Gujarati script)"}
+POLISH_SYS = (
+    "Rewrite each navigation line to sound like a calm local person giving directions in {lang}. "
+    "Keep EVERY number, direction and place name exactly. Do not add any fact. Max 18 words per line. "
+    "Never use the word \"Chiku\" or \"VoiceMap\". Write in native script, keep brand names in Latin "
+    "script and digits as digits. End every line with normal sentence punctuation. "
+    "Input: {{\"lines\": [{{\"i\", \"prepare\", \"approach\"}}]}}. Output: same JSON shape."
+)
+POLISH_SCHEMA = {
+    "type": "object",
+    "properties": {"lines": {"type": "array", "items": {
+        "type": "object",
+        "properties": {"i": {"type": "integer"}, "prepare": {"type": "string"}, "approach": {"type": "string"}},
+        "required": ["i", "prepare", "approach"]}}},
+    "required": ["lines"],
+}
+POLISH_S = 5.0
+
+
+def _next(steps, k):
+    return steps[k + 1] if k + 1 < len(steps) else None
 
 
 async def polish(route: Route, lang: str) -> Route:
     """Optional LLM polish, 5 s budget, validator-gated."""
-    raise NotImplementedError("instructions.polish")
+    lang = lang if lang in T else "en"
+    try:
+        from .providers.llm import json_complete
+        steps = route.steps
+        texts = {s.i: (s.text if s.text.prepare else render(s, _next(steps, k), lang)) for k, s in enumerate(steps)}
+        lines = [{"i": s.i, "prepare": texts[s.i].prepare, "approach": texts[s.i].approach}
+                 for s in steps if _norm(s)]
+        if not lines:
+            return route
+        out = await asyncio.wait_for(
+            json_complete(POLISH_SYS.format(lang=LANG_NAMES[lang]),
+                          json.dumps({"lines": lines}, ensure_ascii=False), POLISH_SCHEMA, POLISH_S),
+            POLISH_S)
+        got = {x.get("i"): x for x in (out or {}).get("lines", []) if isinstance(x, dict)}
+        new = []
+        for s in steps:
+            tx, x = texts[s.i], got.get(s.i) or {}
+            upd = {st: x[st].strip() for st in ("prepare", "approach")
+                   if _norm(s) and validate(x.get(st), s, lang, st, getattr(tx, st))}
+            new.append(s.model_copy(update={"text": tx.model_copy(update=upd)}))
+        return route.model_copy(update={"steps": new})
+    except Exception:
+        return route  # templates are always good enough
 
 
 async def rephrase(route: Route, lang: str) -> list:
     """For GET /api/route/{id}/text: [{i, text: StepText}] in a new language."""
-    raise NotImplementedError("instructions.rephrase")
+    steps = route.steps
+    return [{"i": s.i, "text": render(s, _next(steps, k), lang).model_dump(by_alias=True)}
+            for k, s in enumerate(steps)]

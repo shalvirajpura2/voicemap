@@ -98,7 +98,7 @@ def test_chaining_close_turns():
     near = mk(i=2, at=580, mod="right")
     assert render(mk(), near, "en").approach == "Turn left now, then immediately right."
     assert "फिर तुरंत दाएँ" in render(mk(), near, "hi").approach
-    assert "પછી તરત જમણે" in render(mk(), near, "gu").approach
+    assert "અને તરત જ જમણે" in render(mk(), near, "gu").approach
     assert "then" not in render(mk(), mk(i=2, at=700, mod="right"), "en").approach
 
 
@@ -133,3 +133,97 @@ def test_unknown_maneuver_uses_provider_text():
 
 def test_continue_key_serialises():
     assert "continue" in render(mk(), mk(i=2, at=3000), "en").model_dump(by_alias=True)
+
+
+import asyncio
+
+from app import instructions
+from app.instructions import rephrase, validate
+from app.schemas import Route
+
+
+@pytest.mark.parametrize("lang,good,no_landmark,no_dist,wrong_dir", [
+    ("en", "In 300 metres, once you pass the HP petrol pump on your right, turn left.",
+     "In 300 metres, after the petrol pump on your right, turn left.",
+     "Soon, after the HP petrol pump on your right, turn left.",
+     "In 300 metres, after the HP petrol pump, turn.."),
+    ("hi", "300 मीटर बाद, दाईं तरफ़ HP पेट्रोल पंप के बाद बाएं मुड़ जाइए।",
+     "300 मीटर बाद, दाईं ओर पेट्रोल पंप के बाद बाएँ मुड़िए।",
+     "थोड़ा आगे, दाईं ओर HP पेट्रोल पंप के बाद बाएँ मुड़िए।",
+     "300 मीटर बाद, HP पेट्रोल पंप के बाद मुड़िए।"),
+    ("gu", "300 મીટર પછી, જમણી બાજુના HP પેટ્રોલ પંપ પછી ડાબી બાજુ વળી જજો.",
+     "300 મીટર પછી, જમણી બાજુ પેટ્રોલ પંપ પછી ડાબે વળો.",
+     "થોડે આગળ, જમણી બાજુ HP પેટ્રોલ પંપ પછી ડાબે વળો.",
+     "300 મીટર પછી, HP પેટ્રોલ પંપ પછી વળો."),
+])
+def test_validator(lang, good, no_landmark, no_dist, wrong_dir):
+    s = mk(landmark=fuel())
+    assert validate(good, s, lang, "prepare")
+    assert not validate(no_landmark, s, lang, "prepare")
+    assert not validate(no_dist, s, lang, "prepare")
+    assert not validate(wrong_dir, s, lang, "prepare")
+
+
+def test_validator_rejects_name_and_junk():
+    s = mk(landmark=fuel())
+    assert not validate("Chiku says turn left now, just after the HP petrol pump.", s, "en", "approach")
+    assert not validate("", s, "en", "approach")
+    assert not validate(None, s, "en", "approach")
+    assert not validate("In 3000 metres, after the HP petrol pump on your right, turn left.", s, "en", "prepare")
+
+
+def route(*steps):
+    return Route(route_id="r1", mode="car", provider="osm", distance_m=3000, duration_s=400,
+                 geometry=[(23.0, 72.5), (23.01, 72.5)], cum_m=[0, 1100], steps=list(steps))
+
+
+def demo_route():
+    steps = [mk(i=0, at=0, typ="depart", mod=None, road_name="SG Highway"),
+             mk(i=1, at=400, landmark=fuel()),
+             mk(i=2, at=480, mod="right"),
+             mk(i=3, at=3000, typ="arrive", mod="left")]
+    for k, s in enumerate(steps):
+        s.text = instructions.render(s, steps[k + 1] if k + 1 < len(steps) else None, "en")
+    return route(*steps)
+
+
+def test_rephrase_keys_and_language():
+    out = asyncio.run(rephrase(demo_route(), "gu"))
+    assert [x["i"] for x in out] == [0, 1, 2, 3]
+    for x in out:
+        assert set(x["text"]) == {"prepare", "approach", "now", "continue"}
+        assert GUJ.search(x["text"]["prepare"])
+    assert "અને તરત જ જમણે" in out[1]["text"]["approach"]
+
+
+def test_polish_without_llm_keeps_templates():
+    r = demo_route()  # llm stub raises in this branch
+    assert asyncio.run(instructions.polish(r, "en")) == r
+
+
+def test_polish_takes_only_valid_lines(monkeypatch):
+    async def fake(system, user, schema, timeout):
+        assert "Chiku" in system and "English" in system and timeout <= 5
+        return {"lines": [
+            {"i": 1, "prepare": "In 300 metres, once you pass the HP petrol pump on your right, turn left.",
+             "approach": "Turn now."},                       # lost landmark + direction -> rejected
+            {"i": 2, "prepare": "In 300 metres, make a right.", "approach": "Right now, take a right."},
+        ]}
+    import app.providers.llm as llm
+    monkeypatch.setattr(llm, "json_complete", fake)
+    r = demo_route()
+    out = asyncio.run(instructions.polish(r, "en"))
+    assert out.steps[1].text.prepare.startswith("In 300 metres, once you pass")
+    assert out.steps[1].text.approach == r.steps[1].text.approach
+    assert out.steps[2].text.prepare == "In 300 metres, make a right."
+    assert out.steps[0].text == r.steps[0].text
+
+
+def test_polish_times_out_quietly(monkeypatch):
+    async def slow(*a, **k):
+        await asyncio.sleep(10)
+    import app.providers.llm as llm
+    monkeypatch.setattr(llm, "json_complete", slow)
+    monkeypatch.setattr(instructions, "POLISH_S", 0.05)
+    r = demo_route()
+    assert asyncio.run(instructions.polish(r, "hi")) == r
