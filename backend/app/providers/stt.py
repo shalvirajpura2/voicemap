@@ -1,4 +1,4 @@
-"""Speech-to-text: sarvam | gemini (PLAN §5.7). Owner: agent C."""
+"""speech-to-text: sarvam | gemini."""
 import base64
 
 from .. import config

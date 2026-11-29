@@ -1,4 +1,4 @@
-// node --test frontend/js/tests. Owner: agent D.
+// node --test "frontend/js/tests/*.test.js"
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ratio, isEcho, stripWakeWord, decide, normalize } from '../audio/gate.js';

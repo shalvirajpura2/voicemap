@@ -1,4 +1,4 @@
-// watchPosition (high accuracy) or simulator source -> gps:fix (PLAN.md §4.3). Owner: agent E.
+// watchPosition (high accuracy) or the simulator -> gps:fix
 import { emit } from '../bus.js';
 
 let watchId = null;

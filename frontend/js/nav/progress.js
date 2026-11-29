@@ -1,4 +1,4 @@
-// PURE: snap a fix to the route (PLAN.md §7.1). Owner: agent E. Tested in tests/progress.test.js.
+// pure: snap a fix to the route. tested in tests/progress.test.js.
 const R = 6371008.8;
 const RAD = Math.PI / 180;
 const ALPHA = 0.4;

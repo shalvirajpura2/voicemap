@@ -1,4 +1,4 @@
-// Priority queue TTS with duck/unduck/stop, cache, prefetch, speechSynthesis fallback (PLAN.md §1.3). Owner: agent D.
+// priority queue tts with duck/unduck/stop, cache, prefetch, speechSynthesis fallback.
 // Emits speak:start {id, text, priority} and speak:end {id, interrupted, priority} (also on interrupt/stop).
 import * as api from '../api.js';
 import { on, emit } from '../bus.js';
@@ -165,7 +165,7 @@ export function unduck() {
   if (hasSynth() && speechSynthesis.paused) speechSynthesis.resume();
 }
 
-// barge-in stop. URGENT turn lines are never skipped (§1.2b): a playing URGENT line just
+// barge-in stop. URGENT turn lines are never skipped : a playing URGENT line just
 // comes back to full volume and queued URGENT lines stay. force:true clears everything.
 export function stop({ force = false } = {}) {
   queue = force ? [] : queue.filter((q) => q.priority === PRIORITY.URGENT);
@@ -179,6 +179,6 @@ export function isDucked() { return ducked; }
 /** texts for the echo guard: currently playing + last 2 spoken */
 export function recentSpoken() { return [current?.text, ...history].filter(Boolean); }
 
-// barge-in glue (§1.2b): duck as soon as the user starts talking, restore on a misfire
+// barge-in glue: duck as soon as the user starts talking, restore on a misfire
 on('speech:start', () => { if (current) duck(); });
 on('speech:misfire', () => unduck());

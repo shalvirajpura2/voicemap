@@ -1,4 +1,4 @@
-// Replays route geometry: ?sim=1&speed=30&noise=5&scenario=normal|wrongturn|gpsdrop|netdrop (PLAN.md §7.4). Owner: agent E.
+// replays a route: ?sim=1&speed=30&noise=5&scenario=normal|wrongturn|gpsdrop|netdrop
 // scenarios can be combined: scenario=wrongturn,netdrop
 import { emit, on } from '../bus.js';
 import { bearing, offset } from './progress.js';

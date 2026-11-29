@@ -1,4 +1,4 @@
-"""OSM fallback: OSRM, Photon/Nominatim, Overpass, Nominatim reverse (PLAN §5.2b, §5.4). Owner: agent A.
+"""osm fallback: OSRM, Photon/Nominatim, Overpass, Nominatim reverse.
 All calls send User-Agent config.USER_AGENT."""
 import asyncio
 import time

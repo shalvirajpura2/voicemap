@@ -1,4 +1,4 @@
-"""Ola map style + tile/sprite/glyph proxy, so the key never reaches the browser (PLAN §2). Owner: agent A."""
+"""ola map style + tile/sprite/glyph proxy, so the key never reaches the browser."""
 import json
 import uuid
 

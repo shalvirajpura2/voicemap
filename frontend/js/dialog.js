@@ -1,4 +1,4 @@
-// phase state machine: IDLE -> AWAITING_CONFIRM -> NAVIGATING -> ARRIVED (PLAN.md §6)
+// phase state machine: IDLE -> AWAITING_CONFIRM -> NAVIGATING -> ARRIVED
 import * as api from './api.js';
 import { emit, on } from './bus.js';
 import * as earcons from './audio/earcons.js';

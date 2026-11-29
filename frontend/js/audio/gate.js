@@ -1,4 +1,4 @@
-// Addressee gate: optional "chiku", echo guard, passengers rule (PLAN.md §1.2). Owner: agent D.
+// addressee gate: optional "chiku", echo guard, passengers rule.
 // Consumes transcript, emits gate:accepted {text, lang, forced} or gate:dropped {text, reason}.
 // The backend /api/turn makes the real addressed / not_for_me call; this only filters.
 import { on, emit } from '../bus.js';

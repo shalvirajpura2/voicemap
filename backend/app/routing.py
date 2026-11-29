@@ -1,4 +1,4 @@
-"""Provider-neutral route building (PLAN §5.3) + geocode/where facades over maps/. Owner: agent A."""
+"""provider-neutral route building + geocode/where over maps/."""
 import difflib
 import uuid
 

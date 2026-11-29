@@ -1,4 +1,4 @@
-"""Provider-neutral raw types returned by maps/ola.py and maps/osm.py. Owner: agent A."""
+"""provider-neutral raw types returned by maps/ola.py and maps/osm.py."""
 import re
 from dataclasses import dataclass, field
 from typing import Optional

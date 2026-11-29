@@ -1,4 +1,4 @@
-"""Text-to-speech: sarvam bulbul, LRU 500 (PLAN §5.7). Owner: agent C."""
+"""text-to-speech: sarvam bulbul, lru 500."""
 import base64
 from collections import OrderedDict
 

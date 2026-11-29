@@ -1,4 +1,4 @@
-// node --test frontend/js/tests. Owner: agent D. Queue rules with a fake speechSynthesis.
+// node --test "frontend/js/tests/*.test.js". queue rules with a fake speechSynthesis.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 

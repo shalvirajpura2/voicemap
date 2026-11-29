@@ -1,4 +1,4 @@
-"""Pure geometry helpers (PLAN §5.1). Owner: agent A. Points are (lat, lon) tuples."""
+"""pure geometry helpers. points are (lat, lon) tuples."""
 import bisect
 import math
 

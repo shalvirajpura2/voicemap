@@ -1,4 +1,4 @@
-// standalone harness for the audio loop (PLAN.md §11, agent D). Plays a long line, logs vad/duck/gate.
+// standalone harness for the audio loop: plays a long line, logs vad/duck/gate.
 import * as api from './api.js';
 import { on } from './bus.js';
 import * as speaker from './audio/speaker.js';
@@ -55,7 +55,7 @@ on('speak:start', (s) => { log('log-spk', `speak:start ${s.id} p${s.priority}: $
 on('speak:end', (s) => { log('log-spk', `speak:end ${s.id}${s.interrupted ? ' (interrupted)' : ''}`); setState(); });
 on('status', (s) => log('log-spk', `status ${s.key}=${s.state} ${s.note || ''}`));
 
-// stands in for the lead's dialog.js: try /api/turn, else a tiny local answer
+// stands in for dialog.js: try /api/turn, else a tiny local answer
 async function reply({ text, lang: l }) {
   if (!text) return;
   const tick = setTimeout(() => earcons.thinking(true), 1200);

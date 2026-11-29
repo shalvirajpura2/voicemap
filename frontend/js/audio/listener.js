@@ -1,4 +1,4 @@
-// Mic + Silero VAD -> /api/stt, or Web Speech fallback (PLAN.md §1.1). Owner: agent D.
+// mic + silero vad -> /api/stt, or web speech as the fallback.
 // Emits: speech:start, speech:misfire, transcript {text, lang, durationMs, source}
 // speech:misfire also fires when a segment is dropped (too short/long, empty, stt error),
 // so the speaker always unducks.

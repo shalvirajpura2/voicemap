@@ -1,4 +1,4 @@
-"""LLM JSON completion: gemini | ollama | none (PLAN §5.7). Owner: agent C."""
+"""llm json completion: gemini | ollama | none."""
 import json
 
 import httpx

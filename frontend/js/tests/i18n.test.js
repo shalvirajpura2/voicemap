@@ -1,4 +1,4 @@
-// node --test frontend/js/tests  (PLAN.md §10). Owner: agent B.
+// node --test "frontend/js/tests/*.test.js"
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { PHRASES, t } from '../i18n.js';

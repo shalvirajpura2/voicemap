@@ -1,4 +1,4 @@
-// MapLibre GL, one renderer for Ola (proxied) and OpenFreeMap styles (PLAN.md §7.5).
+// maplibre gl, one renderer for ola (proxied) and openfreemap styles.
 import { emit } from '../bus.js';
 
 const ACCENT = '#F5A524', CASING = '#3B2606';

@@ -1,4 +1,4 @@
-// Instruction card, chiku presence, status chips (PLAN.md §7.5).
+// instruction card, chiku presence, status chips.
 import { on } from '../bus.js';
 import * as map from './map.js';
 import { icon, has } from './icons.js';

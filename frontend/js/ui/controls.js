@@ -33,7 +33,7 @@ export function init() {
   $('ctl-out').onclick = map.zoomOut;
   $('ctl-overview').onclick = map.overview;
   recenter.onclick = () => map.follow(true);
-  // optimistic flip; the lead's 'mic' / 'voice' events are the truth
+  // optimistic flip; the 'mic' / 'voice' events are the truth
   mic.onclick = () => { set.mic(!state.mic); emit('ui:mic', { muted: state.mic }); };
   voice.onclick = () => { set.voice(!state.voice); emit('ui:voice', { muted: state.voice }); };
   on('mic', ({ muted }) => set.mic(muted));

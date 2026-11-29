@@ -50,7 +50,7 @@ async def main():
             out, ms = f"UNAVAILABLE {e}", 0
         print(f"llm {ms:5.0f} ms {phase:16} {text!r} -> {out}")
     resp, ms = await timed(dialog.handle(TurnReq(text="ISKCON mandir jaana hai", phase="IDLE")))
-    print(f"handle {ms:.0f} ms -> {resp.intent} (geocode is agent A's, so a search_down reply is expected here)")
+    print(f"handle {ms:.0f} ms -> {resp.intent}")
 
 
 asyncio.run(main())

@@ -1,4 +1,4 @@
-"""test_instructions: required cases in PLAN.md §10."""
+"""spoken lines in all three languages."""
 import re
 
 import pytest
@@ -75,7 +75,7 @@ def test_landmark_clause_has_side(lang, side_word, turn_word):
     assert "HP" in st.approach
 
 
-def test_landmark_examples_match_plan():
+def test_landmark_examples_read_naturally():
     s = mk(landmark=fuel())
     assert render(s, None, "en").prepare == "In 300 metres, after the HP petrol pump on your right, turn left."
     assert render(s, None, "hi").prepare == "300 मीटर बाद, दाईं ओर HP पेट्रोल पंप के बाद बाएँ मुड़िए।"

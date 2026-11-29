@@ -1,4 +1,4 @@
-"""Landmark pick, side/position, bridges, corridor POIs (PLAN §5.4). Owner: agent A."""
+"""landmark pick, side and position, flyovers, pois along the route."""
 import asyncio
 import difflib
 import json

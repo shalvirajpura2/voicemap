@@ -1,4 +1,4 @@
-// PURE: decide which announcements fire (PLAN.md §7.2). Owner: agent E. Tested in tests/announcer.test.js.
+// pure: decide which announcements fire. tested in tests/announcer.test.js.
 const P = { URGENT: 3, NORMAL: 2, LOW: 1 }; // same numbers as speaker.PRIORITY
 const FLOOR = { car: 8, two_wheeler: 6, foot: 1.2 };
 const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
@@ -15,7 +15,7 @@ export function thresholds(speed, mode = 'car') {
   return { prepare: clamp(v * 25, 200, 800), approach: clamp(v * 8, 60, 200), gap: 40, bridge: clamp(v * 15, 150, 400) };
 }
 
-// port of instructions.distance_words (agent B), so live lines match the route-time ones
+// port of instructions.distance_words, so live lines match the route-time ones
 const UNITS = { en: ['metres', 'kilometre', 'kilometres'], hi: ['मीटर', 'किलोमीटर', 'किलोमीटर'], gu: ['મીટર', 'કિલોમીટર', 'કિલોમીટર'] };
 const KM_WORDS = { hi: { 1.5: 'डेढ़', 2.5: 'ढाई' }, gu: { 1.5: 'દોઢ', 2.5: 'અઢી' } };
 const halfUp = (x, to) => Math.floor(x / to + 0.5) * to;

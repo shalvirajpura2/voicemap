@@ -1,4 +1,4 @@
-"""Step text in en/hi/gu (PLAN §5.5). Owner: agent B."""
+"""spoken step lines in english, hindi and gujarati."""
 import asyncio
 import json
 import re

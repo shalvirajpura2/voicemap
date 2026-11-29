@@ -1,4 +1,4 @@
-"""test_geo: required cases in PLAN.md §10."""
+"""geometry helpers."""
 import pytest
 
 from app import geo

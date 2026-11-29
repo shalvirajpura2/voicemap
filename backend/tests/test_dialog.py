@@ -1,4 +1,4 @@
-"""test_dialog: required cases in PLAN.md §10."""
+"""dialog: fast path, addressee check, answers."""
 import asyncio
 
 import pytest

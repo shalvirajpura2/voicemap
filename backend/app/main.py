@@ -1,4 +1,4 @@
-"""FastAPI app: API routes + static frontend. Lead-owned wiring; logic lives in the modules."""
+"""fastapi app: api routes + the static frontend."""
 import asyncio
 
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile

@@ -1,4 +1,4 @@
-// Tiny pub/sub. Events are listed in PLAN.md §4.3.
+// tiny pub/sub between modules.
 const target = new EventTarget();
 
 export function on(type, fn) {

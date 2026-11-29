@@ -1,4 +1,4 @@
-// Fetch wrappers for PLAN.md §4.1. Types mirror backend/app/schemas.py.
+// fetch wrappers for the backend api. types mirror backend/app/schemas.py.
 /** @typedef {{lat:number, lon:number}} LatLon */
 /** @typedef {{name:string, address:string, lat:number, lon:number, dist_m:number|null}} Candidate */
 /** @typedef {{prepare:string, approach:string, now:string|null, continue:string|null}} StepText */

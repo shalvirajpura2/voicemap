@@ -1,4 +1,4 @@
-// fix -> progress -> announcer -> speaker; off-route, wrong-way, reroute, arrival (PLAN.md §7.3). Owner: agent E.
+// fix -> progress -> announcer -> speaker; off-route, wrong way, reroute, arrival.
 // ctx: { say(text, {lang, priority}), t(key, lang, vars), api: {route}, prefetch(text, lang),
 //        lang, mode, verbosity, destination: {lat, lon, name}, now() }. ctx is read live, so the caller may mutate lang/verbosity.
 import { on, emit } from '../bus.js';

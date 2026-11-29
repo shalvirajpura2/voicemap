@@ -1,4 +1,4 @@
-"""FROZEN CONTRACT (PLAN.md §4). Change PLAN.md first, then this file, then tell the other agents."""
+"""api contract shared by the backend and frontend/js/api.js."""
 from typing import Literal, Optional, Union
 
 from pydantic import BaseModel

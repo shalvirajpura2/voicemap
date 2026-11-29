@@ -1,4 +1,4 @@
-"""Provider choice per call (PLAN §2): Ola when configured, OSM on any error/timeout/429. Owner: agent A."""
+"""provider per call: ola when configured, osm on any error, timeout or 429."""
 import logging
 import time
 

@@ -1,4 +1,4 @@
-"""Phase 0 smoke: app imports, health works without keys, frontend is served, unbuilt endpoints return 501."""
+"""smoke: app imports, health works without keys, frontend is served."""
 from fastapi.testclient import TestClient
 
 from app.main import app

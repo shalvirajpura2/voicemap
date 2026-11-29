@@ -1,4 +1,4 @@
-"""test_landmarks: required cases in PLAN.md §10."""
+"""landmarks, sides and flyovers."""
 import asyncio
 
 import pytest

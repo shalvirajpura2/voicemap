@@ -1,4 +1,4 @@
-"""Ola Maps client (PLAN §5.2, probed facts). Owner: agent A.
+"""ola maps client.
 Every call: query api_key + header X-Request-Id: uuid4. Raise on any error so maps/__init__ falls back to OSM."""
 import re
 import uuid

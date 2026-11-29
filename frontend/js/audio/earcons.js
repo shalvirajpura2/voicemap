@@ -1,4 +1,4 @@
-// WebAudio-generated cues (PLAN.md §1.2), no asset files. Owner: agent D.
+// webaudio-made cues, no asset files.
 // they skip the speaker's duck gain so they're always audible.
 import { audioContext } from './speaker.js';
 

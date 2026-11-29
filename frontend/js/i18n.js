@@ -1,4 +1,4 @@
-// Client-side system phrases en/hi/gu (PLAN.md §7.3). Owner: agent B.
+// app phrases in english, hindi and gujarati.
 // spoken lines never say the buddy's own name, so its echo can't pass the name check
 export const PHRASES = {
   en: {

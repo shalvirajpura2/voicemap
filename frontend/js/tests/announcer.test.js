@@ -1,4 +1,4 @@
-// node --test frontend/js/tests  (PLAN.md §10). Owner: agent E.
+// node --test "frontend/js/tests/*.test.js"
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { decide, liveDistance, distanceWords } from '../nav/announcer.js';
