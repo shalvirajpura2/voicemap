@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0f14">
+  <title>VoiceMap</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <!-- agent D: add pinned onnxruntime-web + @ricky0123/vad-web script tags here -->
+</head>
+<body>
+  <div id="map" aria-label="Map"></div>
+
+  <section id="card" aria-live="polite">
+    <div id="arrow" aria-hidden="true">↑</div>
+    <div>
+      <div id="instruction">Say where you want to go</div>
+      <div id="sub"></div>
+    </div>
+  </section>
+
+  <div id="chips" role="status">
+    <span class="chip" data-key="mic">🎙 off</span>
+    <span class="chip" data-key="gps">GPS –</span>
+    <span class="chip" data-key="stt">STT –</span>
+    <span class="chip" data-key="maps">Map –</span>
+  </div>
+
+  <button id="start" aria-label="Start VoiceMap">Start</button>
+
+  <dialog id="settings" aria-label="Settings">
+    <label>Language
+      <select id="set-lang">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+        <option value="gu">ગુજરાતી</option>
+      </select>
+    </label>
+    <label>Mode
+      <select id="set-mode">
+        <option value="car">Car</option>
+        <option value="two_wheeler">Two-wheeler</option>
+        <option value="foot">Walk</option>
+      </select>
+    </label>
+    <label><input type="checkbox" id="set-passengers"> Passengers on board</label>
+    <button id="settings-close">Done</button>
+  </dialog>
+  <button id="settings-open" aria-label="Settings">⚙</button>
+
+  <div id="sim" hidden></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

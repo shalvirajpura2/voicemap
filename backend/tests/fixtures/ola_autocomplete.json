@@ -1,0 +1,406 @@
+{
+ "error_message": "",
+ "info_messages": [
+  "Detected Language of Input is 'en' And Requested Language is 'gu', Searching in English"
+ ],
+ "predictions": [
+  {
+   "reference": "5000329838911",
+   "types": [
+    "bus_station",
+    "transit_station"
+   ],
+   "matched_substrings": [
+    {
+     "offset": 0,
+     "length": 6
+    },
+    {
+     "offset": 7,
+     "length": 6
+    }
+   ],
+   "distance_meters": 2519,
+   "terms": [
+    {
+     "offset": 0,
+     "value": "ISKCON Mandir"
+    },
+    {
+     "offset": 15,
+     "value": "Satellite"
+    },
+    {
+     "offset": 26,
+     "value": "Ahmedabad"
+    },
+    {
+     "offset": 37,
+     "value": "Gujarat"
+    },
+    {
+     "offset": 46,
+     "value": "380015"
+    },
+    {
+     "offset": 54,
+     "value": "India"
+    }
+   ],
+   "structured_formatting": {
+    "main_text_matched_substrings": [
+     {
+      "offset": 0,
+      "length": 6
+     },
+     {
+      "offset": 7,
+      "length": 6
+     }
+    ],
+    "secondary_text_matched_substrings": [],
+    "secondary_text": "Satellite, Ahmedabad, Gujarat, 380015, India",
+    "main_text": "ISKCON Mandir"
+   },
+   "description": "ISKCON Mandir, Satellite, Ahmedabad, Gujarat, 380015, India",
+   "geometry": {
+    "location": {
+     "lng": 72.5082,
+     "lat": 23.0273
+    }
+   },
+   "place_id": "ola-platform:5000329838911",
+   "layer": [
+    "venue"
+   ]
+  },
+  {
+   "reference": "5000054687684",
+   "types": [
+    "bus_station",
+    "transit_station"
+   ],
+   "matched_substrings": [
+    {
+     "offset": 0,
+     "length": 6
+    },
+    {
+     "offset": 7,
+     "length": 6
+    }
+   ],
+   "distance_meters": 2562,
+   "terms": [
+    {
+     "offset": 0,
+     "value": "ISKCON Mandir"
+    },
+    {
+     "offset": 15,
+     "value": "Vikram Nagar"
+    },
+    {
+     "offset": 29,
+     "value": "Ahmedabad"
+    },
+    {
+     "offset": 40,
+     "value": "Gujarat"
+    },
+    {
+     "offset": 49,
+     "value": "380054"
+    },
+    {
+     "offset": 57,
+     "value": "India"
+    }
+   ],
+   "structured_formatting": {
+    "main_text_matched_substrings": [
+     {
+      "offset": 0,
+      "length": 6
+     },
+     {
+      "offset": 7,
+      "length": 6
+     }
+    ],
+    "secondary_text_matched_substrings": [],
+    "secondary_text": "Vikram Nagar, Ahmedabad, Gujarat, 380054, India",
+    "main_text": "ISKCON Mandir"
+   },
+   "description": "ISKCON Mandir, Vikram Nagar, Ahmedabad, Gujarat, 380054, India",
+   "geometry": {
+    "location": {
+     "lng": 72.5051,
+     "lat": 23.0275
+    }
+   },
+   "place_id": "ola-platform:5000054687684",
+   "layer": [
+    "venue"
+   ]
+  },
+  {
+   "reference": "5000221402822",
+   "types": [
+    "bar"
+   ],
+   "matched_substrings": [
+    {
+     "offset": 0,
+     "length": 6
+    },
+    {
+     "offset": 7,
+     "length": 6
+    }
+   ],
+   "distance_meters": 12477,
+   "terms": [
+    {
+     "offset": 0,
+     "value": "ISKCON Mandir"
+    },
+    {
+     "offset": 15,
+     "value": "Narolgam"
+    },
+    {
+     "offset": 25,
+     "value": "Ahmedabad"
+    },
+    {
+     "offset": 36,
+     "value": "Gujarat"
+    },
+    {
+     "offset": 45,
+     "value": "382405"
+    },
+    {
+     "offset": 53,
+     "value": "India"
+    }
+   ],
+   "structured_formatting": {
+    "main_text_matched_substrings": [
+     {
+      "offset": 0,
+      "length": 6
+     },
+     {
+      "offset": 7,
+      "length": 6
+     }
+    ],
+    "secondary_text_matched_substrings": [],
+    "secondary_text": "Narolgam, Ahmedabad, Gujarat, 382405, India",
+    "main_text": "ISKCON Mandir"
+   },
+   "description": "ISKCON Mandir, Narolgam, Ahmedabad, Gujarat, 382405, India",
+   "geometry": {
+    "location": {
+     "lng": 72.5903,
+     "lat": 22.9641
+    }
+   },
+   "place_id": "ola-platform:5000221402822",
+   "layer": [
+    "venue"
+   ]
+  },
+  {
+   "reference": "5000324580914",
+   "types": [
+    "place_of_worship",
+    "hindu_temple"
+   ],
+   "matched_substrings": [
+    {
+     "offset": 0,
+     "length": 6
+    },
+    {
+     "offset": 7,
+     "length": 6
+    }
+   ],
+   "distance_meters": 2657,
+   "terms": [
+    {
+     "offset": 0,
+     "value": "ISKCON Mandir"
+    },
+    {
+     "offset": 15,
+     "value": "RamDev Nagar"
+    },
+    {
+     "offset": 29,
+     "value": "Vejalpur Taluka"
+    },
+    {
+     "offset": 46,
+     "value": "Ahmedabad"
+    },
+    {
+     "offset": 57,
+     "value": "Gujarat"
+    },
+    {
+     "offset": 66,
+     "value": "380015"
+    },
+    {
+     "offset": 74,
+     "value": "India"
+    }
+   ],
+   "structured_formatting": {
+    "main_text_matched_substrings": [
+     {
+      "offset": 0,
+      "length": 6
+     },
+     {
+      "offset": 7,
+      "length": 6
+     }
+    ],
+    "secondary_text_matched_substrings": [],
+    "secondary_text": "RamDev Nagar, Vejalpur Taluka, Ahmedabad, Gujarat, 380015, India",
+    "main_text": "ISKCON Mandir"
+   },
+   "description": "ISKCON Mandir, RamDev Nagar, Vejalpur Taluka, Ahmedabad, Gujarat, 380015, India",
+   "geometry": {
+    "location": {
+     "lng": 72.507324,
+     "lat": 23.026175
+    }
+   },
+   "place_id": "ola-platform:5000324580914",
+   "layer": [
+    "venue"
+   ]
+  },
+  {
+   "reference": "5000329196388",
+   "types": [
+    "street_address"
+   ],
+   "matched_substrings": [
+    {
+     "offset": 0,
+     "length": 6
+    },
+    {
+     "offset": 22,
+     "length": 6
+    },
+    {
+     "offset": 44,
+     "length": 6
+    },
+    {
+     "offset": 7,
+     "length": 6
+    }
+   ],
+   "distance_meters": 439445,
+   "terms": [
+    {
+     "offset": 0,
+     "value": "ISKCON Mandir - Juhu (Iskcon Temple"
+    },
+    {
+     "offset": 37,
+     "value": "Juhu)"
+    },
+    {
+     "offset": 0,
+     "value": "ISKCON"
+    },
+    {
+     "offset": 52,
+     "value": "Hare Krishna Land"
+    },
+    {
+     "offset": 71,
+     "value": "Sri Mukteshwar Devalaya Rd"
+    },
+    {
+     "offset": 99,
+     "value": "Marg"
+    },
+    {
+     "offset": 105,
+     "value": "SaiNath Nagar"
+    },
+    {
+     "offset": 120,
+     "value": "Mhada Colony"
+    },
+    {
+     "offset": 16,
+     "value": "Juhu"
+    },
+    {
+     "offset": 140,
+     "value": "Mumbai"
+    },
+    {
+     "offset": 148,
+     "value": "Maharashtra"
+    },
+    {
+     "offset": 161,
+     "value": "400049"
+    },
+    {
+     "offset": 169,
+     "value": "India"
+    }
+   ],
+   "structured_formatting": {
+    "main_text_matched_substrings": [
+     {
+      "offset": 0,
+      "length": 6
+     },
+     {
+      "offset": 22,
+      "length": 6
+     },
+     {
+      "offset": 7,
+      "length": 6
+     }
+    ],
+    "secondary_text_matched_substrings": [
+     {
+      "offset": 0,
+      "length": 6
+     }
+    ],
+    "secondary_text": "ISKCON, Hare Krishna Land, Sri Mukteshwar Devalaya Rd, Marg, SaiNath Nagar, Mhada Colony, Juhu, Mumbai, Maharashtra, 400049, India",
+    "main_text": "ISKCON Mandir - Juhu (Iskcon Temple, Juhu)"
+   },
+   "description": "ISKCON Mandir - Juhu (Iskcon Temple, Juhu), ISKCON, Hare Krishna Land, Sri Mukteshwar Devalaya Rd, Marg, SaiNath Nagar, Mhada Colony, Juhu, Mumbai, Maharashtra, 400049, India",
+   "geometry": {
+    "location": {
+     "lng": 72.826601,
+     "lat": 19.113042
+    }
+   },
+   "place_id": "ola-platform:5000329196388",
+   "layer": [
+    "venue"
+   ]
+  }
+ ],
+ "status": "ok"
+}

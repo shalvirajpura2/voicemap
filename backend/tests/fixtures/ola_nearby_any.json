@@ -1,0 +1,490 @@
+{
+ "predictions": [
+  {
+   "description": "Shatayu Hospital, Daskroi, Ahmedabad, Gujarat, 380054, India",
+   "matched_substrings": [],
+   "place_id": "ola-platform:5000330574090",
+   "reference": "5000330574090",
+   "structured_formatting": {
+    "main_text": "Shatayu Hospital",
+    "main_text_matched_substrings": [],
+    "secondary_text": "Daskroi, Ahmedabad, Gujarat, 380054, India",
+    "secondary_text_matched_substrings": []
+   },
+   "types": [
+    "hospital"
+   ],
+   "layer": [
+    "venue"
+   ],
+   "distance_meters": 45,
+   "terms": [
+    {
+     "offset": 0,
+     "value": "Shatayu Hospital"
+    },
+    {
+     "offset": 18,
+     "value": "Daskroi"
+    },
+    {
+     "offset": 27,
+     "value": "Ahmedabad"
+    },
+    {
+     "offset": 38,
+     "value": "Gujarat"
+    },
+    {
+     "offset": 47,
+     "value": "380054"
+    },
+    {
+     "offset": 55,
+     "value": "India"
+    }
+   ]
+  },
+  {
+   "description": "Vaishno Mata Temple, Unnamed Road, Thaltej, Ahmedabad, Gujarat, 380054, India",
+   "matched_substrings": [],
+   "place_id": "ola-platform:5000177522005",
+   "reference": "5000177522005",
+   "structured_formatting": {
+    "main_text": "Vaishno Mata Temple",
+    "main_text_matched_substrings": [],
+    "secondary_text": "Unnamed Road, Thaltej, Ahmedabad, Gujarat, 380054, India",
+    "secondary_text_matched_substrings": []
+   },
+   "types": [
+    "place_of_worship",
+    "hindu_temple"
+   ],
+   "layer": [
+    "venue"
+   ],
+   "distance_meters": 10,
+   "terms": [
+    {
+     "offset": 0,
+     "value": "Vaishno Mata Temple"
+    },
+    {
+     "offset": 21,
+     "value": "Unnamed Road"
+    },
+    {
+     "offset": 35,
+     "value": "Thaltej"
+    },
+    {
+     "offset": 44,
+     "value": "Ahmedabad"
+    },
+    {
+     "offset": 55,
+     "value": "Gujarat"
+    },
+    {
+     "offset": 64,
+     "value": "380054"
+    },
+    {
+     "offset": 72,
+     "value": "India"
+    }
+   ]
+  },
+  {
+   "description": "Prajapati Vas - Thaltej, Thaltej, Ahmedabad, Gujarat, 380054, India",
+   "matched_substrings": [],
+   "place_id": "ola-platform:5000041165654",
+   "reference": "5000041165654",
+   "structured_formatting": {
+    "main_text": "Prajapati Vas - Thaltej",
+    "main_text_matched_substrings": [],
+    "secondary_text": "Thaltej, Ahmedabad, Gujarat, 380054, India",
+    "secondary_text_matched_substrings": []
+   },
+   "types": [
+    "premise",
+    "subpremise"
+   ],
+   "layer": [
+    "venue"
+   ],
+   "distance_meters": 15,
+   "terms": [
+    {
+     "offset": 0,
+     "value": "Prajapati Vas - Thaltej"
+    },
+    {
+     "offset": 16,
+     "value": "Thaltej"
+    },
+    {
+     "offset": 34,
+     "value": "Ahmedabad"
+    },
+    {
+     "offset": 45,
+     "value": "Gujarat"
+    },
+    {
+     "offset": 54,
+     "value": "380054"
+    },
+    {
+     "offset": 62,
+     "value": "India"
+    }
+   ]
+  },
+  {
+   "description": "Om Kishan Apartment, Thaltej, Ahmedabad, Gujarat, 380054, India",
+   "matched_substrings": [],
+   "place_id": "ola-platform:5000039083043",
+   "reference": "5000039083043",
+   "structured_formatting": {
+    "main_text": "Om Kishan Apartment",
+    "main_text_matched_substrings": [],
+    "secondary_text": "Thaltej, Ahmedabad, Gujarat, 380054, India",
+    "secondary_text_matched_substrings": []
+   },
+   "types": [
+    "premise",
+    "subpremise"
+   ],
+   "layer": [
+    "venue"
+   ],
+   "distance_meters": 70,
+   "terms": [
+    {
+     "offset": 0,
+     "value": "Om Kishan Apartment"
+    },
+    {
+     "offset": 21,
+     "value": "Thaltej"
+    },
+    {
+     "offset": 30,
+     "value": "Ahmedabad"
+    },
+    {
+     "offset": 41,
+     "value": "Gujarat"
+    },
+    {
+     "offset": 50,
+     "value": "380054"
+    },
+    {
+     "offset": 58,
+     "value": "India"
+    }
+   ]
+  },
+  {
+   "description": "Sanjivani Clinic, Post Office Rd, Opp. Water Tank, Thaltej, Ahmedabad, Gujarat, 380054, India",
+   "matched_substrings": [],
+   "place_id": "ola-platform:5000060521902",
+   "reference": "5000060521902",
+   "structured_formatting": {
+    "main_text": "Sanjivani Clinic",
+    "main_text_matched_substrings": [],
+    "secondary_text": "Post Office Rd, Opp. Water Tank, Thaltej, Ahmedabad, Gujarat, 380054, India",
+    "secondary_text_matched_substrings": []
+   },
+   "types": [
+    "doctor",
+    "health",
+    "hospital"
+   ],
+   "layer": [
+    "venue"
+   ],
+   "distance_meters": 70,
+   "terms": [
+    {
+     "offset": 0,
+     "value": "Sanjivani Clinic"
+    },
+    {
+     "offset": 18,
+     "value": "Post Office Rd"
+    },
+    {
+     "offset": 34,
+     "value": "Opp. Water Tank"
+    },
+    {
+     "offset": 51,
+     "value": "Thaltej"
+    },
+    {
+     "offset": 60,
+     "value": "Ahmedabad"
+    },
+    {
+     "offset": 71,
+     "value": "Gujarat"
+    },
+    {
+     "offset": 80,
+     "value": "380054"
+    },
+    {
+     "offset": 88,
+     "value": "India"
+    }
+   ]
+  },
+  {
+   "description": "Thalthej Prathmik Shala, Thaltej, Ahmedabad, Gujarat, 380054, India",
+   "matched_substrings": [],
+   "place_id": "ola-platform:5000330510462",
+   "reference": "5000330510462",
+   "structured_formatting": {
+    "main_text": "Thalthej Prathmik Shala",
+    "main_text_matched_substrings": [],
+    "secondary_text": "Thaltej, Ahmedabad, Gujarat, 380054, India",
+    "secondary_text_matched_substrings": []
+   },
+   "types": [
+    "establishment"
+   ],
+   "layer": [
+    "venue"
+   ],
+   "distance_meters": 53,
+   "terms": [
+    {
+     "offset": 0,
+     "value": "Thalthej Prathmik Shala"
+    },
+    {
+     "offset": 25,
+     "value": "Thaltej"
+    },
+    {
+     "offset": 34,
+     "value": "Ahmedabad"
+    },
+    {
+     "offset": 45,
+     "value": "Gujarat"
+    },
+    {
+     "offset": 54,
+     "value": "380054"
+    },
+    {
+     "offset": 62,
+     "value": "India"
+    }
+   ]
+  },
+  {
+   "description": "Gitanjali Party Plot, Thaltej, Ahmedabad, Gujarat, 380054, India",
+   "matched_substrings": [],
+   "place_id": "ola-platform:5000037332434",
+   "reference": "5000037332434",
+   "structured_formatting": {
+    "main_text": "Gitanjali Party Plot",
+    "main_text_matched_substrings": [],
+    "secondary_text": "Thaltej, Ahmedabad, Gujarat, 380054, India",
+    "secondary_text_matched_substrings": []
+   },
+   "types": [
+    "lodging"
+   ],
+   "layer": [
+    "venue"
+   ],
+   "distance_meters": 0,
+   "terms": [
+    {
+     "offset": 0,
+     "value": "Gitanjali Party Plot"
+    },
+    {
+     "offset": 22,
+     "value": "Thaltej"
+    },
+    {
+     "offset": 31,
+     "value": "Ahmedabad"
+    },
+    {
+     "offset": 42,
+     "value": "Gujarat"
+    },
+    {
+     "offset": 51,
+     "value": "380054"
+    },
+    {
+     "offset": 59,
+     "value": "India"
+    }
+   ]
+  },
+  {
+   "description": "Parkar Mobile, Opp. Rotla Kendra Gam, Thaltej, Ahmedabad, Gujarat, 380054, India",
+   "matched_substrings": [],
+   "place_id": "ola-platform:5000037399536",
+   "reference": "5000037399536",
+   "structured_formatting": {
+    "main_text": "Parkar Mobile",
+    "main_text_matched_substrings": [],
+    "secondary_text": "Opp. Rotla Kendra Gam, Thaltej, Ahmedabad, Gujarat, 380054, India",
+    "secondary_text_matched_substrings": []
+   },
+   "types": [
+    "electronics_store"
+   ],
+   "layer": [
+    "venue"
+   ],
+   "distance_meters": 0,
+   "terms": [
+    {
+     "offset": 0,
+     "value": "Parkar Mobile"
+    },
+    {
+     "offset": 15,
+     "value": "Opp. Rotla Kendra Gam"
+    },
+    {
+     "offset": 38,
+     "value": "Thaltej"
+    },
+    {
+     "offset": 47,
+     "value": "Ahmedabad"
+    },
+    {
+     "offset": 58,
+     "value": "Gujarat"
+    },
+    {
+     "offset": 67,
+     "value": "380054"
+    },
+    {
+     "offset": 75,
+     "value": "India"
+    }
+   ]
+  },
+  {
+   "description": "Keshu Chinese Thaltej, 7, Thaltej, Ahmedabad, Gujarat, 380054, India",
+   "matched_substrings": [],
+   "place_id": "ola-platform:5000056750984",
+   "reference": "5000056750984",
+   "structured_formatting": {
+    "main_text": "Keshu Chinese Thaltej",
+    "main_text_matched_substrings": [],
+    "secondary_text": "7, Thaltej, Ahmedabad, Gujarat, 380054, India",
+    "secondary_text_matched_substrings": []
+   },
+   "types": [
+    "restaurant"
+   ],
+   "layer": [
+    "venue"
+   ],
+   "distance_meters": 72,
+   "terms": [
+    {
+     "offset": 0,
+     "value": "Keshu Chinese Thaltej"
+    },
+    {
+     "offset": 23,
+     "value": "7"
+    },
+    {
+     "offset": 14,
+     "value": "Thaltej"
+    },
+    {
+     "offset": 35,
+     "value": "Ahmedabad"
+    },
+    {
+     "offset": 46,
+     "value": "Gujarat"
+    },
+    {
+     "offset": 55,
+     "value": "380054"
+    },
+    {
+     "offset": 63,
+     "value": "India"
+    }
+   ]
+  },
+  {
+   "description": "Pol21 Restaurant, Binori Hotel, 3rd Floor, Thaltej, Ahmedabad, Gujarat, 380054, India",
+   "matched_substrings": [],
+   "place_id": "ola-platform:5000053124759",
+   "reference": "5000053124759",
+   "structured_formatting": {
+    "main_text": "Pol21 Restaurant",
+    "main_text_matched_substrings": [],
+    "secondary_text": "Binori Hotel, 3rd Floor, Thaltej, Ahmedabad, Gujarat, 380054, India",
+    "secondary_text_matched_substrings": []
+   },
+   "types": [
+    "restaurant"
+   ],
+   "layer": [
+    "venue"
+   ],
+   "distance_meters": 0,
+   "terms": [
+    {
+     "offset": 0,
+     "value": "Pol21 Restaurant"
+    },
+    {
+     "offset": 18,
+     "value": "Binori Hotel"
+    },
+    {
+     "offset": 32,
+     "value": "3rd Floor"
+    },
+    {
+     "offset": 43,
+     "value": "Thaltej"
+    },
+    {
+     "offset": 52,
+     "value": "Ahmedabad"
+    },
+    {
+     "offset": 63,
+     "value": "Gujarat"
+    },
+    {
+     "offset": 72,
+     "value": "380054"
+    },
+    {
+     "offset": 80,
+     "value": "India"
+    }
+   ]
+  }
+ ],
+ "info_messages": [],
+ "error_message": "",
+ "status": "ok"
+}

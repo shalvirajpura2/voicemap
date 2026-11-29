@@ -1,0 +1,263 @@
+{
+ "status": "SUCCESS",
+ "geocoded_waypoints": [
+  {
+   "geocoder_status": "OK",
+   "place_id": "ts5e4h16j",
+   "types": []
+  },
+  {
+   "geocoder_status": "OK",
+   "place_id": "ts5dfrqfu",
+   "types": []
+  }
+ ],
+ "routes": [
+  {
+   "summary": "",
+   "legs": [
+    {
+     "steps": [
+      {
+       "instructions": "થલતેજ રોડ પર પશ્ચિમ તરફ જાઓ",
+       "distance": 243,
+       "readable_distance": "0 km 243 metres",
+       "maneuver": "depart",
+       "duration": 84,
+       "readable_duration": "0 hours 2 minutes",
+       "start_location": {
+        "lat": 23.05004,
+        "lng": 72.51173
+       },
+       "end_location": {
+        "lat": 23.050289999999993,
+        "lng": 72.50943999999998
+       },
+       "bearing_before": 0,
+       "bearing_after": 274
+      },
+      {
+       "instructions": "ડાબે વળો",
+       "distance": 465,
+       "readable_distance": "0 km 465 metres",
+       "maneuver": "turn-left",
+       "duration": 61,
+       "readable_duration": "0 hours 2 minutes",
+       "start_location": {
+        "lat": 23.05029,
+        "lng": 72.50944
+       },
+       "end_location": {
+        "lat": 23.046390000000006,
+        "lng": 72.50793000000003
+       },
+       "bearing_before": 255,
+       "bearing_after": 194
+      },
+      {
+       "instructions": "Sindhubhavan Road પર ચાલુ રાખો",
+       "distance": 712,
+       "readable_distance": "0 km 712 metres",
+       "maneuver": "continue",
+       "duration": 93,
+       "readable_duration": "0 hours 2 minutes",
+       "start_location": {
+        "lat": 23.04639,
+        "lng": 72.50793
+       },
+       "end_location": {
+        "lat": 23.040549999999996,
+        "lng": 72.50501999999999
+       },
+       "bearing_before": 202,
+       "bearing_after": 203
+      },
+      {
+       "instructions": "સિંધુ ભવન રોડ પર ડાબે વળો",
+       "distance": 759,
+       "readable_distance": "0 km 759 metres",
+       "maneuver": "turn-left",
+       "duration": 155,
+       "readable_duration": "0 hours 3 minutes",
+       "start_location": {
+        "lat": 23.04055,
+        "lng": 72.50502
+       },
+       "end_location": {
+        "lat": 23.038669999999996,
+        "lng": 72.51207000000001
+       },
+       "bearing_before": 205,
+       "bearing_after": 136
+      },
+      {
+       "instructions": "ન્યાયાધીશો બંગલો રોડ પર ચાલુ રાખો",
+       "distance": 1075,
+       "readable_distance": "1 km 75 metres",
+       "maneuver": "continue",
+       "duration": 224,
+       "readable_duration": "0 hours 4 minutes",
+       "start_location": {
+        "lat": 23.03867,
+        "lng": 72.51207
+       },
+       "end_location": {
+        "lat": 23.034619999999997,
+        "lng": 72.52155000000003
+       },
+       "bearing_before": 112,
+       "bearing_after": 115
+      },
+      {
+       "instructions": "ન્યાયાધીશો બંગલો રોડ પર થોડું ડાબે કરો",
+       "distance": 1255,
+       "readable_distance": "1 km 255 metres",
+       "maneuver": "turn-slight-left",
+       "duration": 217,
+       "readable_duration": "0 hours 4 minutes",
+       "start_location": {
+        "lat": 23.03462,
+        "lng": 72.52155
+       },
+       "end_location": {
+        "lat": 23.028299999999998,
+        "lng": 72.53155
+       },
+       "bearing_before": 137,
+       "bearing_after": 116
+      },
+      {
+       "instructions": "રિંગ રોડ ૧૩૨ ફૂટ પર જમણે વળો",
+       "distance": 176,
+       "readable_distance": "0 km 176 metres",
+       "maneuver": "turn-right",
+       "duration": 23,
+       "readable_duration": "0 hours 1 minutes",
+       "start_location": {
+        "lat": 23.0283,
+        "lng": 72.53155
+       },
+       "end_location": {
+        "lat": 23.026890000000005,
+        "lng": 72.53118999999998
+       },
+       "bearing_before": 115,
+       "bearing_after": 111
+      },
+      {
+       "instructions": "શિવરંજની ફ્લાયઓવર પર ચાલુ રાખો",
+       "distance": 666,
+       "readable_distance": "0 km 666 metres",
+       "maneuver": "continue",
+       "duration": 59,
+       "readable_duration": "0 hours 1 minutes",
+       "start_location": {
+        "lat": 23.02689,
+        "lng": 72.53119
+       },
+       "end_location": {
+        "lat": 23.021009999999997,
+        "lng": 72.53026000000001
+       },
+       "bearing_before": 198,
+       "bearing_after": 196
+      },
+      {
+       "instructions": "રિંગ રોડ ૧૩૨ ફૂટ પર ચાલુ રાખો",
+       "distance": 190,
+       "readable_distance": "0 km 190 metres",
+       "maneuver": "continue",
+       "duration": 45,
+       "readable_duration": "0 hours 1 minutes",
+       "start_location": {
+        "lat": 23.02101,
+        "lng": 72.53026
+       },
+       "end_location": {
+        "lat": 23.019289999999998,
+        "lng": 72.5302
+       },
+       "bearing_before": 182,
+       "bearing_after": 182
+      },
+      {
+       "instructions": "યુ-ટર્ન લો અને રિંગ રોડ ૧૩૨ ફૂટ પર ચાલુ રાખો",
+       "distance": 215,
+       "readable_distance": "0 km 215 metres",
+       "maneuver": "u-turn",
+       "duration": 35,
+       "readable_duration": "0 hours 1 minutes",
+       "start_location": {
+        "lat": 23.01929,
+        "lng": 72.5302
+       },
+       "end_location": {
+        "lat": 23.021040000000006,
+        "lng": 72.53012
+       },
+       "bearing_before": 181,
+       "bearing_after": 181
+      },
+      {
+       "instructions": "શિવરંજની ફ્લાયઓવર પર ચાલુ રાખો",
+       "distance": 294,
+       "readable_distance": "0 km 294 metres",
+       "maneuver": "continue",
+       "duration": 26,
+       "readable_duration": "0 hours 1 minutes",
+       "start_location": {
+        "lat": 23.02104,
+        "lng": 72.53012
+       },
+       "end_location": {
+        "lat": 23.023699999999998,
+        "lng": 72.53018
+       },
+       "bearing_before": 2,
+       "bearing_after": 2
+      },
+      {
+       "instructions": "તમે તમારા ગંતવ્ય પર પહોંચી ગયા છો",
+       "distance": 0,
+       "readable_distance": "0 km 0 metres",
+       "maneuver": "arrive",
+       "duration": 0,
+       "readable_duration": "0 hours 0 minutes",
+       "start_location": {
+        "lat": 23.0237,
+        "lng": 72.53018
+       },
+       "end_location": {
+        "lat": 23.0237,
+        "lng": 72.53018
+       },
+       "bearing_before": 1,
+       "bearing_after": 0
+      }
+     ],
+     "distance": 6054,
+     "readable_distance": "6.05",
+     "duration": 1028,
+     "readable_duration": "0 hours 18 minutes",
+     "start_location": {
+      "lat": 23.050037,
+      "lng": 72.511726
+     },
+     "end_location": {
+      "lat": 23.0237,
+      "lng": 72.530182
+     },
+     "start_address": "23.050037,72.511726",
+     "end_address": "23.0237,72.530182"
+    }
+   ],
+   "overview_polyline": "w}tkCimqyLCt@Er@CP[hAABOd@UhARtAJx@TH^F`BVF@hAN`ALj@Fj@DVBXH`@Ld@TRLz@l@FDt@^zAp@b@NhAb@jCdAv@Zx@ZpAh@fAb@D@fA`@fBl@dAb@FBjFtB`Ab@zB`A@APoHDwADk@Ha@Pu@rA{FvAqFt@mCt@sC?CH[HWDUHUPi@vAsDL[HUHY~@yC@ANc@z@aCpAmEHa@AEAG@E@CBCDCD?J]pAcEp@sBvAwElB}FL_@v@oCAC@C@C@ABAtBoF\\}@p@iBj@gAd@_AFKdAkAxBeBVOv@q@LQlAgBnBwCPY~@cBpB_Db@cAv@{BHOdAuCv@sBv@wBRm@FQBMRFVHt@Tf@PbCl@NDpCz@zBr@|@X`ARVDV@zA?\\?d@AvA?`BBjHDbAD^@L?rEFhA@J?H??TIAK?g@?mF?K?o@C_ACgHEc@?m@AS?eA?",
+   "travel_advisory": "",
+   "bounds": {},
+   "copyrights": "OLA Map data ©2024",
+   "warnings": []
+  }
+ ],
+ "source_from": "Ola Maps",
+ "language_code": "gu"
+}

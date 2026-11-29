@@ -1,0 +1,468 @@
+{
+ "error_message": "",
+ "info_messages": [],
+ "results": [
+  {
+   "formatted_address": "पारकर मोबाइल, रोटला केंद्र गेम के सामने, थलतेज, अहमदाबाद, गुजरात",
+   "types": [
+    "electronics_store"
+   ],
+   "distance_meters": 0,
+   "name": "पारकर मोबाइल",
+   "geometry": {
+    "viewport": {
+     "southwest": {
+      "lng": 72.51033324446077,
+      "lat": 23.048442358602234
+     },
+     "northeast": {
+      "lng": 72.51306675553924,
+      "lat": 23.05095764139777
+     }
+    },
+    "location": {
+     "lng": 72.5117,
+     "lat": 23.0497
+    },
+    "location_type": "approximate"
+   },
+   "address_components": [
+    {
+     "types": [
+      "country"
+     ],
+     "short_name": "India",
+     "long_name": "India"
+    },
+    {
+     "types": [
+      "administrative_area_level_1"
+     ],
+     "short_name": "Gujarat",
+     "long_name": "Gujarat"
+    },
+    {
+     "types": [
+      "administrative_area_level_2"
+     ],
+     "short_name": "Ahmedabad",
+     "long_name": "Ahmedabad"
+    },
+    {
+     "types": [
+      "administrative_area_level_3"
+     ],
+     "short_name": "Daskroi",
+     "long_name": "Daskroi"
+    },
+    {
+     "types": [
+      "locality"
+     ],
+     "short_name": "Ahmedabad",
+     "long_name": "Ahmedabad"
+    },
+    {
+     "types": [
+      "sublocality"
+     ],
+     "short_name": "Thaltej",
+     "long_name": "Thaltej"
+    },
+    {
+     "types": [
+      "neighborhood"
+     ],
+     "short_name": "Thaltej",
+     "long_name": "Thaltej"
+    },
+    {
+     "types": [
+      "postal_code"
+     ],
+     "short_name": "380054",
+     "long_name": "380054"
+    }
+   ],
+   "plus_code": {
+    "compound_code": "NA",
+    "global_code": "NA"
+   },
+   "place_id": "ola-platform:5000037399536",
+   "layer": [
+    "venue"
+   ]
+  },
+  {
+   "formatted_address": "गीतांजलि पार्टी प्लॉट, थलतेज, अहमदाबाद, गुजरात",
+   "types": [
+    "lodging"
+   ],
+   "distance_meters": 0,
+   "name": "गीतांजलि पार्टी प्लॉट",
+   "geometry": {
+    "viewport": {
+     "southwest": {
+      "lng": 72.51033324446077,
+      "lat": 23.048442358602234
+     },
+     "northeast": {
+      "lng": 72.51306675553924,
+      "lat": 23.05095764139777
+     }
+    },
+    "location": {
+     "lng": 72.5117,
+     "lat": 23.0497
+    },
+    "location_type": "approximate"
+   },
+   "address_components": [
+    {
+     "types": [
+      "country"
+     ],
+     "short_name": "India",
+     "long_name": "India"
+    },
+    {
+     "types": [
+      "administrative_area_level_1"
+     ],
+     "short_name": "Gujarat",
+     "long_name": "Gujarat"
+    },
+    {
+     "types": [
+      "administrative_area_level_2"
+     ],
+     "short_name": "Ahmedabad",
+     "long_name": "Ahmedabad"
+    },
+    {
+     "types": [
+      "administrative_area_level_3"
+     ],
+     "short_name": "Daskroi",
+     "long_name": "Daskroi"
+    },
+    {
+     "types": [
+      "locality"
+     ],
+     "short_name": "Ahmedabad",
+     "long_name": "Ahmedabad"
+    },
+    {
+     "types": [
+      "sublocality"
+     ],
+     "short_name": "Thaltej",
+     "long_name": "Thaltej"
+    },
+    {
+     "types": [
+      "neighborhood"
+     ],
+     "short_name": "Thaltej",
+     "long_name": "Thaltej"
+    },
+    {
+     "types": [
+      "postal_code"
+     ],
+     "short_name": "380054",
+     "long_name": "380054"
+    }
+   ],
+   "plus_code": {
+    "compound_code": "NA",
+    "global_code": "NA"
+   },
+   "place_id": "ola-platform:5000037332434",
+   "layer": [
+    "venue"
+   ]
+  },
+  {
+   "formatted_address": "पोल२१ रेस्टोरेंट, बिनोरी होटल, तीसरी मंज़िल, थलतेज, अहमदाबाद, गुजरात",
+   "types": [
+    "restaurant",
+    "meal_takeaway",
+    "meal_delivery"
+   ],
+   "distance_meters": 0,
+   "name": "पोल२१ रेस्टोरेंट",
+   "geometry": {
+    "viewport": {
+     "southwest": {
+      "lng": 72.51033324446077,
+      "lat": 23.048442358602234
+     },
+     "northeast": {
+      "lng": 72.51306675553924,
+      "lat": 23.05095764139777
+     }
+    },
+    "location": {
+     "lng": 72.5117,
+     "lat": 23.0497
+    },
+    "location_type": "approximate"
+   },
+   "address_components": [
+    {
+     "types": [
+      "country"
+     ],
+     "short_name": "India",
+     "long_name": "India"
+    },
+    {
+     "types": [
+      "administrative_area_level_1"
+     ],
+     "short_name": "Gujarat",
+     "long_name": "Gujarat"
+    },
+    {
+     "types": [
+      "administrative_area_level_2"
+     ],
+     "short_name": "Ahmedabad",
+     "long_name": "Ahmedabad"
+    },
+    {
+     "types": [
+      "administrative_area_level_3"
+     ],
+     "short_name": "Daskroi",
+     "long_name": "Daskroi"
+    },
+    {
+     "types": [
+      "locality"
+     ],
+     "short_name": "Ahmedabad",
+     "long_name": "Ahmedabad"
+    },
+    {
+     "types": [
+      "sublocality"
+     ],
+     "short_name": "Thaltej",
+     "long_name": "Thaltej"
+    },
+    {
+     "types": [
+      "neighborhood"
+     ],
+     "short_name": "Thaltej",
+     "long_name": "Thaltej"
+    },
+    {
+     "types": [
+      "postal_code"
+     ],
+     "short_name": "380054",
+     "long_name": "380054"
+    }
+   ],
+   "plus_code": {
+    "compound_code": "NA",
+    "global_code": "NA"
+   },
+   "place_id": "ola-platform:5000053124759",
+   "layer": [
+    "venue"
+   ]
+  },
+  {
+   "formatted_address": "मानसी जंक्शन, १८, श्री रत्ना कॉम्प्लेक्स, सन एंड स्टेप क्लब रोड, नर्. सुर्धरा सर्कल, थलतेज, अहमदाबाद, गुजरात",
+   "types": [
+    "clothing_store"
+   ],
+   "distance_meters": 0,
+   "name": "मानसी जंक्शन",
+   "geometry": {
+    "viewport": {
+     "southwest": {
+      "lng": 72.51033324446077,
+      "lat": 23.048442358602234
+     },
+     "northeast": {
+      "lng": 72.51306675553924,
+      "lat": 23.05095764139777
+     }
+    },
+    "location": {
+     "lng": 72.5117,
+     "lat": 23.0497
+    },
+    "location_type": "approximate"
+   },
+   "address_components": [
+    {
+     "types": [
+      "country"
+     ],
+     "short_name": "India",
+     "long_name": "India"
+    },
+    {
+     "types": [
+      "administrative_area_level_1"
+     ],
+     "short_name": "Gujarat",
+     "long_name": "Gujarat"
+    },
+    {
+     "types": [
+      "administrative_area_level_2"
+     ],
+     "short_name": "Ahmedabad",
+     "long_name": "Ahmedabad"
+    },
+    {
+     "types": [
+      "administrative_area_level_3"
+     ],
+     "short_name": "Daskroi",
+     "long_name": "Daskroi"
+    },
+    {
+     "types": [
+      "locality"
+     ],
+     "short_name": "Ahmedabad",
+     "long_name": "Ahmedabad"
+    },
+    {
+     "types": [
+      "sublocality"
+     ],
+     "short_name": "Thaltej",
+     "long_name": "Thaltej"
+    },
+    {
+     "types": [
+      "neighborhood"
+     ],
+     "short_name": "Thaltej",
+     "long_name": "Thaltej"
+    },
+    {
+     "types": [
+      "postal_code"
+     ],
+     "short_name": "380054",
+     "long_name": "380054"
+    }
+   ],
+   "plus_code": {
+    "compound_code": "NA",
+    "global_code": "NA"
+   },
+   "place_id": "ola-platform:5000057129802",
+   "layer": [
+    "venue"
+   ]
+  },
+  {
+   "formatted_address": "वीआ - एयर होस्टेस कोर्स, एयरपोर्ट मैनेजमेंट कोर्स अहमदाबाद में, विआ - एयर होस्टेस पाठ्यक्रम, एयरपोर्ट प्रबंधन पाठ्यक्रम अहमदाबाद में, इंडस कैंपस के तत्वावधान में, रंचर्डा, वाया, थलतेज, अहमदाबाद, गुजरात",
+   "types": [
+    "airport"
+   ],
+   "distance_meters": 0,
+   "name": "वीआ - एयर होस्टेस कोर्स, एयरपोर्ट मैनेजमेंट कोर्स अहमदाबाद में",
+   "geometry": {
+    "viewport": {
+     "southwest": {
+      "lng": 72.51033324446077,
+      "lat": 23.048442358602234
+     },
+     "northeast": {
+      "lng": 72.51306675553924,
+      "lat": 23.05095764139777
+     }
+    },
+    "location": {
+     "lng": 72.5117,
+     "lat": 23.0497
+    },
+    "location_type": "rooftop"
+   },
+   "address_components": [
+    {
+     "types": [
+      "country"
+     ],
+     "short_name": "India",
+     "long_name": "India"
+    },
+    {
+     "types": [
+      "administrative_area_level_1"
+     ],
+     "short_name": "Gujarat",
+     "long_name": "Gujarat"
+    },
+    {
+     "types": [
+      "administrative_area_level_2"
+     ],
+     "short_name": "Ahmedabad",
+     "long_name": "Ahmedabad"
+    },
+    {
+     "types": [
+      "administrative_area_level_3"
+     ],
+     "short_name": "Daskroi",
+     "long_name": "Daskroi"
+    },
+    {
+     "types": [
+      "locality"
+     ],
+     "short_name": "Ahmedabad",
+     "long_name": "Ahmedabad"
+    },
+    {
+     "types": [
+      "sublocality"
+     ],
+     "short_name": "Thaltej",
+     "long_name": "Thaltej"
+    },
+    {
+     "types": [
+      "neighborhood"
+     ],
+     "short_name": "Thaltej",
+     "long_name": "Thaltej"
+    },
+    {
+     "types": [
+      "postal_code"
+     ],
+     "short_name": "380054",
+     "long_name": "380054"
+    }
+   ],
+   "plus_code": {
+    "compound_code": "NA",
+    "global_code": "NA"
+   },
+   "place_id": "ola-platform:5000064902710",
+   "layer": [
+    "venue"
+   ]
+  }
+ ],
+ "plus_code": {
+  "compound_code": "NA",
+  "global_code": "NA"
+ },
+ "status": "ok"
+}

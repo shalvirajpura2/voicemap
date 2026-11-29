@@ -1,0 +1,284 @@
+[
+ {
+  "version": 8,
+  "name": "Bolt Dark",
+  "id": "bolt-dark",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/bolt-dark/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Eclipse Light Lite",
+  "id": "eclipse-light-lite",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/eclipse-light-lite/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Eclipse Dark Lite",
+  "id": "eclipse-dark-lite",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/eclipse-dark-lite/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Bolt Light",
+  "id": "bolt-light",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/bolt-light/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Eclipse Light Standard",
+  "id": "eclipse-light-standard",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/eclipse-light-standard/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Eclipse Dark Full",
+  "id": "eclipse-dark-full",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/eclipse-dark-full/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Eclipse Light Full",
+  "id": "eclipse-light-full",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/eclipse-light-full/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Eclipse Dark Standard",
+  "id": "eclipse-dark-standard",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/eclipse-dark-standard/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Vintage Dark",
+  "id": "vintage-dark",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/vintage-dark/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Positron",
+  "id": "positron",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/positron/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Vintage Light",
+  "id": "vintage-light",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/vintage-light/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Basic",
+  "id": "osm-basic",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/osm-basic/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Bright",
+  "id": "osm-bright",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/osm-bright/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Fiord Color",
+  "id": "fiord-color",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/fiord-color/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Dark Matter",
+  "id": "dark-matter",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/dark-matter/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Default Light Lite",
+  "id": "default-light-lite",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/default-light-lite/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Default Light Standard",
+  "id": "default-light-standard",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/default-light-standard/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Default Light Standard",
+  "id": "default-light-standard-low-poi",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/default-light-standard-low-poi/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Default Ultra Light Standard",
+  "id": "default-ultra-light-standard",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/default-ultra-light-standard/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Default Light Standard",
+  "id": "default-light-standard-hi",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/default-light-standard-hi/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Default Light Standard",
+  "id": "default-light-standard-kn",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/default-light-standard-kn/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Default Light Standard",
+  "id": "default-light-standard-mr",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/default-light-standard-mr/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Default Light Standard",
+  "id": "default-light-standard-te",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/default-light-standard-te/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Default Light Standard",
+  "id": "default-light-standard-ta",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/default-light-standard-ta/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Default Light Standard",
+  "id": "default-light-standard-ml",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/default-light-standard-ml/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Default Light Standard",
+  "id": "default-light-standard-gu",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/default-light-standard-gu/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Default Light Standard",
+  "id": "default-light-standard-bn",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/default-light-standard-bn/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Default Light Standard",
+  "id": "default-light-standard-ur",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/default-light-standard-ur/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Default Light Standard",
+  "id": "default-light-standard-sa",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/default-light-standard-sa/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Default Light Standard",
+  "id": "default-light-standard-or",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/default-light-standard-or/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Default Light Full",
+  "id": "default-light-full",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/default-light-full/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Default Light Standard",
+  "id": "default-light-standard-regional",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/default-light-standard-regional/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Default Dark Lite",
+  "id": "default-dark-lite",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/default-dark-lite/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Default Dark Standard",
+  "id": "default-dark-standard",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/default-dark-standard/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Default Dark Standard",
+  "id": "default-dark-standard-low-poi",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/default-dark-standard-low-poi/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Default Light Standard",
+  "id": "default-dark-standard-satellite",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/default-dark-standard-satellite/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Default Dark Standard",
+  "id": "default-dark-standard-hi",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/default-dark-standard-hi/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Default Dark Standard",
+  "id": "default-dark-standard-mr",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/default-dark-standard-mr/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Default Dark Standard",
+  "id": "default-dark-standard-kn",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/default-dark-standard-kn/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Default Dark Standard",
+  "id": "default-dark-standard-ta",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/default-dark-standard-ta/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Default Dark Standard",
+  "id": "default-dark-standard-te",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/default-dark-standard-te/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Default Dark Standard for Ride Stat",
+  "id": "default-dark-standard-ride-stat",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/default-dark-standard-ride-stat/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Default Earth Lite",
+  "id": "default-earth-lite",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/default-earth-lite/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Default Earth Standard",
+  "id": "default-earth-standard",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/default-earth-standard/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Default Dark Standard",
+  "id": "default-dark-full",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/default-dark-full/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Silver osm",
+  "id": "silver-osm",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/silver-osm/style.json"
+ },
+ {
+  "version": 8,
+  "name": "Default Earth Full",
+  "id": "default-earth-full",
+  "url": "https://api.olamaps.io/tiles/vector/v1/styles/default-earth-full/style.json"
+ }
+]

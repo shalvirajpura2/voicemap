@@ -1,0 +1,389 @@
+{
+ "status": "SUCCESS",
+ "geocoded_waypoints": [
+  {
+   "geocoder_status": "OK",
+   "place_id": "ts5e4h16j",
+   "types": []
+  },
+  {
+   "geocoder_status": "OK",
+   "place_id": "ts5dfrqfu",
+   "types": []
+  }
+ ],
+ "routes": [
+  {
+   "summary": "",
+   "legs": [
+    {
+     "steps": [
+      {
+       "instructions": "Head east",
+       "distance": 60,
+       "readable_distance": "0 km 60 metres",
+       "maneuver": "depart",
+       "duration": 35,
+       "readable_duration": "0 hours 1 minutes",
+       "start_location": {
+        "lat": 23.04956,
+        "lng": 72.5119
+       },
+       "end_location": {
+        "lat": 23.04957,
+        "lng": 72.51249
+       },
+       "bearing_before": 0,
+       "bearing_after": 89
+      },
+      {
+       "instructions": "Turn right",
+       "distance": 4,
+       "readable_distance": "0 km 4 metres",
+       "maneuver": "turn-right",
+       "duration": 2,
+       "readable_duration": "0 hours 1 minutes",
+       "start_location": {
+        "lat": 23.04957,
+        "lng": 72.51249
+       },
+       "end_location": {
+        "lat": 23.04953,
+        "lng": 72.51249
+       },
+       "bearing_before": 88,
+       "bearing_after": 180
+      },
+      {
+       "instructions": "Turn left",
+       "distance": 184,
+       "readable_distance": "0 km 184 metres",
+       "maneuver": "turn-left",
+       "duration": 110,
+       "readable_duration": "0 hours 2 minutes",
+       "start_location": {
+        "lat": 23.04953,
+        "lng": 72.51249
+       },
+       "end_location": {
+        "lat": 23.04875,
+        "lng": 72.51380999999998
+       },
+       "bearing_before": 180,
+       "bearing_after": 95
+      },
+      {
+       "instructions": "Turn left",
+       "distance": 35,
+       "readable_distance": "0 km 35 metres",
+       "maneuver": "turn-left",
+       "duration": 21,
+       "readable_duration": "0 hours 1 minutes",
+       "start_location": {
+        "lat": 23.04875,
+        "lng": 72.51381
+       },
+       "end_location": {
+        "lat": 23.04884,
+        "lng": 72.51414000000001
+       },
+       "bearing_before": 156,
+       "bearing_after": 73
+      },
+      {
+       "instructions": "Turn right",
+       "distance": 312,
+       "readable_distance": "0 km 312 metres",
+       "maneuver": "turn-right",
+       "duration": 187,
+       "readable_duration": "0 hours 4 minutes",
+       "start_location": {
+        "lat": 23.04884,
+        "lng": 72.51414
+       },
+       "end_location": {
+        "lat": 23.046310000000005,
+        "lng": 72.51541999999999
+       },
+       "bearing_before": 73,
+       "bearing_after": 143
+      },
+      {
+       "instructions": "Make a slight right onto Sargam Marg",
+       "distance": 64,
+       "readable_distance": "0 km 64 metres",
+       "maneuver": "turn-slight-right",
+       "duration": 38,
+       "readable_duration": "0 hours 1 minutes",
+       "start_location": {
+        "lat": 23.04631,
+        "lng": 72.51542
+       },
+       "end_location": {
+        "lat": 23.04614,
+        "lng": 72.51601000000001
+       },
+       "bearing_before": 164,
+       "bearing_after": 113
+      },
+      {
+       "instructions": "Make a slight right to stay on Sargam Marg",
+       "distance": 265,
+       "readable_distance": "0 km 265 metres",
+       "maneuver": "turn-slight-right",
+       "duration": 159,
+       "readable_duration": "0 hours 3 minutes",
+       "start_location": {
+        "lat": 23.04614,
+        "lng": 72.51601
+       },
+       "end_location": {
+        "lat": 23.044510000000002,
+        "lng": 72.51791
+       },
+       "bearing_before": 91,
+       "bearing_after": 130
+      },
+      {
+       "instructions": "Turn right",
+       "distance": 334,
+       "readable_distance": "0 km 334 metres",
+       "maneuver": "turn-right",
+       "duration": 200,
+       "readable_duration": "0 hours 4 minutes",
+       "start_location": {
+        "lat": 23.04451,
+        "lng": 72.51791
+       },
+       "end_location": {
+        "lat": 23.04157,
+        "lng": 72.51729999999999
+       },
+       "bearing_before": 133,
+       "bearing_after": 198
+      },
+      {
+       "instructions": "Turn left",
+       "distance": 646,
+       "readable_distance": "0 km 646 metres",
+       "maneuver": "turn-left",
+       "duration": 388,
+       "readable_duration": "0 hours 7 minutes",
+       "start_location": {
+        "lat": 23.04157,
+        "lng": 72.5173
+       },
+       "end_location": {
+        "lat": 23.03855,
+        "lng": 72.52269000000001
+       },
+       "bearing_before": 199,
+       "bearing_after": 115
+      },
+      {
+       "instructions": "Turn right",
+       "distance": 125,
+       "readable_distance": "0 km 125 metres",
+       "maneuver": "turn-right",
+       "duration": 75,
+       "readable_duration": "0 hours 2 minutes",
+       "start_location": {
+        "lat": 23.03855,
+        "lng": 72.52269
+       },
+       "end_location": {
+        "lat": 23.037770000000002,
+        "lng": 72.52301
+       },
+       "bearing_before": 120,
+       "bearing_after": 210
+      },
+      {
+       "instructions": "Turn right",
+       "distance": 195,
+       "readable_distance": "0 km 195 metres",
+       "maneuver": "turn-right",
+       "duration": 117,
+       "readable_duration": "0 hours 2 minutes",
+       "start_location": {
+        "lat": 23.03777,
+        "lng": 72.52301
+       },
+       "end_location": {
+        "lat": 23.036189999999998,
+        "lng": 72.52215999999999
+       },
+       "bearing_before": 119,
+       "bearing_after": 210
+      },
+      {
+       "instructions": "Turn left",
+       "distance": 66,
+       "readable_distance": "0 km 66 metres",
+       "maneuver": "turn-left",
+       "duration": 39,
+       "readable_duration": "0 hours 1 minutes",
+       "start_location": {
+        "lat": 23.03619,
+        "lng": 72.52216
+       },
+       "end_location": {
+        "lat": 23.03618,
+        "lng": 72.52280999999999
+       },
+       "bearing_before": 199,
+       "bearing_after": 91
+      },
+      {
+       "instructions": "Turn right",
+       "distance": 237,
+       "readable_distance": "0 km 237 metres",
+       "maneuver": "turn-right",
+       "duration": 142,
+       "readable_duration": "0 hours 3 minutes",
+       "start_location": {
+        "lat": 23.03618,
+        "lng": 72.52281
+       },
+       "end_location": {
+        "lat": 23.03403,
+        "lng": 72.52275
+       },
+       "bearing_before": 91,
+       "bearing_after": 181
+      },
+      {
+       "instructions": "Turn left onto Judges Bunglow Road",
+       "distance": 96,
+       "readable_distance": "0 km 96 metres",
+       "maneuver": "turn-left",
+       "duration": 57,
+       "readable_duration": "0 hours 1 minutes",
+       "start_location": {
+        "lat": 23.03403,
+        "lng": 72.52275
+       },
+       "end_location": {
+        "lat": 23.03363,
+        "lng": 72.52359
+       },
+       "bearing_before": 180,
+       "bearing_after": 116
+      },
+      {
+       "instructions": "Turn right",
+       "distance": 8,
+       "readable_distance": "0 km 8 metres",
+       "maneuver": "turn-right",
+       "duration": 4,
+       "readable_duration": "0 hours 1 minutes",
+       "start_location": {
+        "lat": 23.03363,
+        "lng": 72.52359
+       },
+       "end_location": {
+        "lat": 23.033559999999998,
+        "lng": 72.52356999999999
+       },
+       "bearing_before": 116,
+       "bearing_after": 189
+      },
+      {
+       "instructions": "Turn left onto Judges Bunglow Road",
+       "distance": 1018,
+       "readable_distance": "1 km 18 metres",
+       "maneuver": "turn-left",
+       "duration": 610,
+       "readable_duration": "0 hours 11 minutes",
+       "start_location": {
+        "lat": 23.03356,
+        "lng": 72.52357
+       },
+       "end_location": {
+        "lat": 23.02821,
+        "lng": 72.53151000000003
+       },
+       "bearing_before": 189,
+       "bearing_after": 123
+      },
+      {
+       "instructions": "Turn right onto 132 Ft. Ring Road",
+       "distance": 160,
+       "readable_distance": "0 km 160 metres",
+       "maneuver": "turn-right",
+       "duration": 96,
+       "readable_duration": "0 hours 2 minutes",
+       "start_location": {
+        "lat": 23.02821,
+        "lng": 72.53151
+       },
+       "end_location": {
+        "lat": 23.026840000000004,
+        "lng": 72.53100999999998
+       },
+       "bearing_before": 116,
+       "bearing_after": 199
+      },
+      {
+       "instructions": "Continue onto Shivranjani Overbridge",
+       "distance": 362,
+       "readable_distance": "0 km 362 metres",
+       "maneuver": "continue",
+       "duration": 217,
+       "readable_duration": "0 hours 4 minutes",
+       "start_location": {
+        "lat": 23.02684,
+        "lng": 72.53101
+       },
+       "end_location": {
+        "lat": 23.0237,
+        "lng": 72.53018
+       },
+       "bearing_before": 198,
+       "bearing_after": 199
+      },
+      {
+       "instructions": "You have arrived at your destination",
+       "distance": 0,
+       "readable_distance": "0 km 0 metres",
+       "maneuver": "arrive",
+       "duration": 0,
+       "readable_duration": "0 hours 0 minutes",
+       "start_location": {
+        "lat": 23.0237,
+        "lng": 72.53018
+       },
+       "end_location": {
+        "lat": 23.0237,
+        "lng": 72.53018
+       },
+       "bearing_before": 181,
+       "bearing_after": 0
+      }
+     ],
+     "distance": 4178,
+     "readable_distance": "4.18",
+     "duration": 2507,
+     "readable_duration": "0 hours 42 minutes",
+     "start_location": {
+      "lat": 23.049561,
+      "lng": 72.511902
+     },
+     "end_location": {
+      "lat": 23.0237,
+      "lng": 72.530182
+     },
+     "start_address": "23.049561,72.511902",
+     "end_address": "23.0237,72.530182"
+    }
+   ],
+   "overview_polyline": "wztkCknqyLAuBF?HyAVc@h@i@h@KDE?GEWAO?GHG\\MQaAlA_Ax@O~A[ZMh@S~Aq@j@]ZWb@IDKTs@BM@g@|DaFtBcCPUFBF@H@bCBb@?x@@lADz@VdElA`@oA\\w@FShAiCFMbA}BJUd@}@Te@Zm@\\u@pA{BdAyBz@iBf@eAjAp@VIv@gBnBhAb@TXPlCv@@aCjDHf@?fA@N?hA?v@?\\}@p@iBLBjAuBJSLM|@}@FG|@o@n@e@VQTORWfFaIrDcG^aAzB}F@CNa@j@{Ax@uB`@gAXH~Ad@tBf@`@JhCv@|Bt@|@VjAVv@HrA?b@?b@AL?",
+   "travel_advisory": "",
+   "bounds": {},
+   "copyrights": "OLA Map data ©2024",
+   "warnings": []
+  }
+ ],
+ "source_from": "Ola Maps",
+ "language_code": "en"
+}

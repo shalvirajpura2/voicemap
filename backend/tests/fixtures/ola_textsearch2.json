@@ -1,0 +1,80 @@
+{
+ "predictions": [
+  {
+   "formatted_address": "Gita Mandir BRTS, Gita Mandir, Ahmedabad, Gujarat, 380022, India",
+   "geometry": {
+    "location": {
+     "lat": 23.0131,
+     "lng": 72.5913
+    }
+   },
+   "place_id": "ola-platform:5000330038373",
+   "name": "Gita Mandir BRTS",
+   "types": [
+    "place_of_worship"
+   ]
+  },
+  {
+   "formatted_address": "BAPS Shri SwamiNarayan Akshardham, GandhiNagar, J Road, Sector 20, GandhiNagar, Gujarat, 382021, India",
+   "geometry": {
+    "location": {
+     "lat": 23.2293,
+     "lng": 72.674
+    }
+   },
+   "place_id": "ola-platform:5000329879822",
+   "name": "BAPS Shri SwamiNarayan Akshardham, GandhiNagar",
+   "types": [
+    "place_of_worship",
+    "hindu_temple"
+   ]
+  },
+  {
+   "formatted_address": "ISKCON Ahmedabad Temple, Sarkhej - GandhiNagar Hwy, Near BRTS Bus Stop, Satellite, Ahmedabad, Gujarat, 380054, India",
+   "geometry": {
+    "location": {
+     "lat": 23.0283,
+     "lng": 72.5068
+    }
+   },
+   "place_id": "ola-platform:5000051118122",
+   "name": "ISKCON Ahmedabad Temple",
+   "types": [
+    "place_of_worship",
+    "hindu_temple"
+   ]
+  },
+  {
+   "formatted_address": "Gurdwara Gobind Dham, Thaltej, Ahmedabad, Sarkhej - GandhiNagar Hwy, Near GuruDwara, Thaltej, Ahmedabad, Gujarat, 380054, India",
+   "geometry": {
+    "location": {
+     "lat": 23.0468,
+     "lng": 72.5153
+    }
+   },
+   "place_id": "ola-platform:5000330551941",
+   "name": "Gurdwara Gobind Dham, Thaltej, Ahmedabad",
+   "types": [
+    "place_of_worship"
+   ]
+  },
+  {
+   "formatted_address": "Shree SwamiNarayan Mandir Kalupur, SwamiNarayan Mandir Road, Old City, Kalupur, Ahmedabad, Gujarat, 380001, India",
+   "geometry": {
+    "location": {
+     "lat": 23.0297,
+     "lng": 72.5916
+    }
+   },
+   "place_id": "ola-platform:5000052000997",
+   "name": "Shree SwamiNarayan Mandir Kalupur",
+   "types": [
+    "place_of_worship",
+    "hindu_temple"
+   ]
+  }
+ ],
+ "info_messages": [],
+ "error_message": "",
+ "status": "ok"
+}
