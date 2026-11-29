@@ -50,16 +50,23 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && wakeLock?.released !== false) keepAwake();
 });
 
-document.getElementById('start').addEventListener('click', async (e) => {
-  e.currentTarget.hidden = true;
+document.getElementById('start').addEventListener('click', () => begin(true));
+
+// typing a destination before tapping start counts as the start tap (same gesture unlocks audio)
+on('ui:destination', () => { if (!document.getElementById('start').hidden) begin(false); });
+
+async function begin(greet) {
+  const btn = document.getElementById('start');
+  if (btn.hidden) return;
+  btn.hidden = true;
   speaker.unlock();
   keepAwake();
   gate.init({ getPhase: dialog.phase, getSettings: () => state.settings });
   await openMic();
   gps.start();
   emit('app:start', { settings: state.settings });
-  dialog.greet();
-});
+  if (greet) dialog.greet();
+}
 
 const dlg = document.getElementById('settings');
 document.getElementById('settings-open').onclick = () => dlg.showModal();

@@ -193,6 +193,9 @@ body.silent .caption { color: var(--fg); font-size: 18px; }
   background: linear-gradient(to bottom, rgba(14, 17, 22, .35) 0%, rgba(14, 17, 22, .8) 45%, var(--ink) 72%);
 }
 body:has(#start[hidden]) #welcome { display: none; }
+/* typing is a way in too, so the welcome starts below the search bar */
+#welcome { top: calc(var(--st) + 64px); }
+body:has(#q:focus) #welcome, body:has(#q:not(:placeholder-shown)) #welcome { display: none; }
 .welcome-inner { width: 100%; max-width: 420px; display: flex; flex-direction: column; }
 .wordmark { font-size: 64px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
 .wordmark .dot { display: inline-block; width: 12px; height: 12px; margin-left: 4px; border-radius: 50%; background: var(--accent); }
