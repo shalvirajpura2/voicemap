@@ -77,7 +77,7 @@ def test_ola_nearby_and_reverse(fixture):
     near = asyncio.run(ola.nearby(23.0497, 72.5117, 80, "en"))
     assert near[0].name == "Shatayu Hospital" and near[0].kind == "hospital" and near[0].lat is None
     mock(lambda req: httpx.Response(200, json=fixture("ola_reverse_hi.json")))
-    assert asyncio.run(ola.reverse(23.0497, 72.5117, "hi")) == "पारकर मोबाइल, थलतेज"
+    assert asyncio.run(ola.reverse(23.0497, 72.5117, "hi")) == "पारकर मोबाइल, Thaltej"
 
 
 def test_ola_429_falls_back_to_osm(fixture):

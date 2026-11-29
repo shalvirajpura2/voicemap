@@ -93,7 +93,6 @@ async def details(place_id: str) -> Place:
 async def reverse(lat: float, lon: float, lang: str) -> str:
     d = await _call("GET", "/places/v1/reverse-geocode", {"latlng": f"{lat},{lon}", "language": lang})
     r = d["results"][0]
-    parts = [p.strip() for p in r.get("formatted_address", "").split(",")]
-    # address ends "..., locality, city, state"; keep the place and its locality
-    loc = parts[-3] if len(parts) >= 4 else ""
-    return ", ".join(dict.fromkeys(x for x in (r.get("name", ""), loc) if x))
+    comps = {c["types"][0]: c["long_name"] for c in r.get("address_components", []) if c.get("types")}
+    area = comps.get("sublocality") or comps.get("neighborhood") or comps.get("locality", "")
+    return ", ".join(dict.fromkeys(x for x in (r.get("name", ""), area) if x))
