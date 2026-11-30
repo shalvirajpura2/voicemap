@@ -83,7 +83,13 @@ async def search(query: str, near, lang: str) -> list:
                          lat=f["geometry"]["coordinates"][1], lon=f["geometry"]["coordinates"][0], address=addr))
     if out:
         return out
-    d = await _nominatim("/search", {"q": query, "countrycodes": "in", "limit": 5, "accept-language": lang})
+    q = {"q": query, "countrycodes": "in", "limit": 5, "accept-language": lang}
+    d = []
+    if near:
+        # nominatim has no soft bias, so look within ~50 km first
+        box = f"{near[1] - .5},{near[0] + .5},{near[1] + .5},{near[0] - .5}"
+        d = await _nominatim("/search", {**q, "viewbox": box, "bounded": 1})
+    d = d or await _nominatim("/search", q)
     return [Place(name=x.get("name") or x["display_name"].split(",")[0], kind=base.kind_of([x.get("type")]),
                   lat=float(x["lat"]), lon=float(x["lon"]), address=x.get("display_name", ""))
             for x in d]
