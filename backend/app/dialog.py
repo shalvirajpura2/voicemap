@@ -282,9 +282,9 @@ T = {
     "lang_set": ("okay, I'll speak English now.", "ठीक है, अब हिंदी में बात करते हैं।",
                  "સારું, હવે ગુજરાતીમાં વાત કરીએ."),
     "muted": ("okay, riding in silence. say 'talk to me' when you want me back.",
-              "ठीक है, अब चुप रहूँगा। वापस सुनना हो तो कहिए, बोलना शुरू करो।",
+              "ठीक है, अब चुप रहूँगी। वापस सुनना हो तो कहिए, बोलना शुरू करो।",
               "સારું, હવે ચૂપ રહીશ. પાછું સાંભળવું હોય તો કહો, બોલવાનું ચાલુ કરો."),
-    "unmuted": ("i'm back.", "मैं वापस आ गया।", "હું પાછો આવી ગયો."),
+    "unmuted": ("i'm back.", "मैं वापस आ गई।", "હું પાછી આવી ગઈ."),
     "heading_to": ("we're heading to {name}. {d} to go, about {t}.", "हम {name} जा रहे हैं। {d} बाकी, लगभग {t}।",
                    "આપણે {name} જઈ રહ્યા છીએ. {d} બાકી, લગભગ {t}."),
     "other_lm": ("sure, also look for {name} near the next turn.", "ज़रूर, अगले मोड़ के पास {name} भी दिखेगा।",
@@ -292,7 +292,7 @@ T = {
     "no_other_lm": ("that's the only clear landmark there. just {move} in {d}.",
                     "वहाँ बस यही साफ़ निशानी है। {d} बाद {move}।", "ત્યાં બસ આ જ સાફ નિશાની છે. {d} પછી {move}."),
     "help": ("i can tell you the next turn, a landmark to look for, how far it is, or what's nearby. just ask.",
-             "मैं अगला मोड़, कोई निशानी, कितना दूर है, या आसपास क्या है, बता सकता हूँ। बस पूछिए।",
+             "मैं अगला मोड़, कोई निशानी, कितना दूर है, या आसपास क्या है, बता सकती हूँ। बस पूछिए।",
              "હું આગળનો વળાંક, કોઈ નિશાની, કેટલું દૂર છે, કે આજુબાજુ શું છે, કહી શકું. બસ પૂછો."),
     "quiet": ("okay, I'll only speak at the turns.", "ठीक है, अब सिर्फ़ मोड़ों पर ही बताया जाएगा।",
               "સારું, હવે ફક્ત વળાંક પર જ બોલીશ."),
@@ -370,6 +370,7 @@ Anything phrased to an assistant ("can you", "tell me", "kya tum", "bata", "kaho
 landmarks, places or the assistant itself is addressed. other_landmark: the user wants a different landmark
 for the next turn. chat: thanks, greetings, "who are you" and other small talk aimed at the assistant; put a
 short warm reply (max 15 words, in lang, no directions, no numbers, never say a name) in slots.reply,
+spoken by a woman: in Hindi and Gujarati always use feminine first-person forms (e.g. सकती, आ गई, પાછી),
 written in Devanagari for hi and Gujarati script for gu.
 unknown: addressed to the assistant but nothing above fits, including things it can't do
 ("play music", "call mummy" said to the assistant); never use not_for_me for those."""
