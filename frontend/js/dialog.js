@@ -114,6 +114,7 @@ async function handle(text, lang, forced) {
     emit('chiku', { state: 'listening' });
   }
 
+  emit('turn', { intent: resp.intent, lang: resp.reply?.lang || lang });
   const actions = resp.actions || [];
   if (!resp.reply && !actions.length) { speaker.unduck(); return; } // not for chiku, stay quiet
 

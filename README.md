@@ -167,6 +167,7 @@ python tools/check_keys.py   # one tiny call per provider; prints OK / FAIL, nev
 | `OLA_MAPS_KEY` | Ola routing, place search, nearby places, map tiles (proxied) | OSRM, Photon, Overpass, OpenFreeMap |
 | `SARVAM_API_KEY` | Indian speech to text and native voices in en / hi / gu | Browser speech recognition and voices |
 | `GEMINI_API_KEY` | Free-form understanding, "was that for Chiku?", small talk | Keyword patterns only |
+| `UMAMI_WEBSITE_ID` | Anonymous usage counts in [Umami](https://umami.is): visits, trips, questions asked, language. No locations, audio or words are ever sent, and do-not-track is respected | No analytics |
 
 Every variable is listed in [.env.example](.env.example).
 

@@ -1,4 +1,5 @@
 // boot: one start tap -> unlock audio, mic, gps, wake lock -> chiku greets
+import * as analytics from './analytics.js';
 import * as api from './api.js';
 import { emit, on } from './bus.js';
 import * as gate from './audio/gate.js';
@@ -39,6 +40,11 @@ async function boot() {
   dialog.init(state.settings);
 
   const p = sim.params();
+  // simulator runs are us testing, keep them out of the numbers
+  if (state.health.umami_id && !p.on) {
+    analytics.load(state.health.umami_id);
+    analytics.wire(() => state.settings);
+  }
   if (p.on && p.fixture) { document.getElementById('start').hidden = true; sim.devFixture(); }
 }
 

@@ -215,3 +215,4 @@ class Health(BaseModel):
     langs: list[str]
     default_city: str
     missing_keys: list[str]
+    umami_id: Optional[str] = None

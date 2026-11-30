@@ -19,6 +19,7 @@ env = os.environ.get
 OLA_MAPS_KEY = env("OLA_MAPS_KEY", "")
 SARVAM_API_KEY = env("SARVAM_API_KEY", "")
 GEMINI_API_KEY = env("GEMINI_API_KEY", "")
+UMAMI_WEBSITE_ID = env("UMAMI_WEBSITE_ID", "")  # not a secret, it ships in the page
 
 OSRM_URL = env("OSRM_URL", "https://routing.openstreetmap.de")
 PHOTON_URL = env("PHOTON_URL", "https://photon.komoot.io")

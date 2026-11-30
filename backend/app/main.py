@@ -85,6 +85,7 @@ def health():
         stt=config.STT, tts=config.TTS, llm=config.LLM, maps=config.MAPS,
         map_style_url="/api/map/style.json" if config.MAPS == "ola" else OPENFREEMAP_STYLE,
         langs=config.LANGS, default_city=config.DEFAULT_CITY, missing_keys=config.MISSING_KEYS,
+        umami_id=config.UMAMI_WEBSITE_ID or None,
     )
 
 
