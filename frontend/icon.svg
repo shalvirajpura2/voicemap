@@ -1,9 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="VoiceMap">
   <rect width="512" height="512" rx="112" fill="#0E1116"/>
-  <path d="M256 72c-84 0-150 64-150 146 0 104 150 222 150 222s150-118 150-222c0-82-66-146-150-146z" fill="#F5A524"/>
-  <g fill="#0E1116">
-    <rect x="203" y="184" width="22" height="64" rx="11"/>
-    <rect x="245" y="160" width="22" height="112" rx="11"/>
-    <rect x="287" y="184" width="22" height="64" rx="11"/>
+  <defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC24D"/><stop offset="1" stop-color="#EE9412"/></linearGradient></defs>
+  <g transform="translate(256 262) scale(1.45) translate(-120 -146)">
+    <path d="M120 22c-58 0-102 43-102 98 0 74 102 150 102 150s102-76 102-150c0-55-44-98-102-98z" fill="url(#b)"/>
+    <path d="M24 112 Q120 -4 216 112" fill="none" stroke="#0E1116" stroke-width="13" stroke-linecap="round"/>
+    <rect x="8" y="96" width="30" height="50" rx="12" fill="#0E1116"/>
+    <rect x="202" y="96" width="30" height="50" rx="12" fill="#0E1116"/>
+    <ellipse cx="90" cy="110" rx="15" ry="19" fill="#15171c"/>
+    <ellipse cx="150" cy="110" rx="15" ry="19" fill="#15171c"/>
+    <circle cx="95" cy="103" r="5" fill="#fff"/><circle cx="155" cy="103" r="5" fill="#fff"/>
+    <path d="M100 142 Q120 162 140 142" fill="none" stroke="#3a1c0c" stroke-width="8" stroke-linecap="round"/>
   </g>
 </svg>

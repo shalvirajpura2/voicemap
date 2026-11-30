@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="frontend/icon.svg" width="96" alt="VoiceMap logo" />
+  <img src="frontend/chiku.svg" width="110" alt="VoiceMap logo" />
 </p>
 
 <h1 align="center">VoiceMap</h1>
@@ -127,6 +127,6 @@ On a phone, the mic and GPS need HTTPS: run `cloudflared tunnel --url http://loc
 ---
 
 <p align="center">
-  <img src="frontend/icon.svg" width="28" alt="" /><br/>
+  <img src="frontend/chiku.svg" width="32" alt="" /><br/>
   <sub>Map data © Ola Maps and © OpenStreetMap contributors (ODbL).</sub>
 </p>

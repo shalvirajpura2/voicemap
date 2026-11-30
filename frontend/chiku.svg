@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 290" role="img" aria-label="Chiku">
+  <defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC24D"/><stop offset="1" stop-color="#EE9412"/></linearGradient></defs>
+  <g transform="translate(10 0)">
+    <path d="M120 22c-58 0-102 43-102 98 0 74 102 150 102 150s102-76 102-150c0-55-44-98-102-98z" fill="url(#b)" stroke="#C97A0A" stroke-width="5"/>
+    <path d="M24 112 Q120 -4 216 112" fill="none" stroke="#11151b" stroke-width="11" stroke-linecap="round"/>
+    <rect x="10" y="98" width="26" height="46" rx="11" fill="#11151b"/>
+    <rect x="204" y="98" width="26" height="46" rx="11" fill="#11151b"/>
+    <path d="M30 140 Q40 176 86 168" fill="none" stroke="#11151b" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="90" cy="168" r="7" fill="#11151b"/>
+    <ellipse cx="90" cy="110" rx="13" ry="17" fill="#15171c"/>
+    <ellipse cx="150" cy="110" rx="13" ry="17" fill="#15171c"/>
+    <circle cx="95" cy="103" r="4.5" fill="#fff"/><circle cx="155" cy="103" r="4.5" fill="#fff"/>
+    <ellipse cx="66" cy="140" rx="13" ry="7" fill="#ff7a59" opacity=".45"/>
+    <ellipse cx="174" cy="140" rx="13" ry="7" fill="#ff7a59" opacity=".45"/>
+    <path d="M102 142 Q120 160 138 142" fill="none" stroke="#3a1c0c" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>

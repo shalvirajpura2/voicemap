@@ -197,6 +197,7 @@ body:has(#start[hidden]) #welcome { display: none; }
 #welcome { top: calc(var(--st) + 64px); }
 body:has(#q:focus) #welcome, body:has(#q:not(:placeholder-shown)) #welcome { display: none; }
 .welcome-inner { width: 100%; max-width: 420px; display: flex; flex-direction: column; }
+.mascot { width: 72px; height: 80px; margin-bottom: 12px; }
 .wordmark { font-size: 64px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
 .wordmark .dot { display: inline-block; width: 12px; height: 12px; margin-left: 4px; border-radius: 50%; background: var(--accent); }
 .also { margin-top: 8px; color: var(--muted); font-size: 17px; }
