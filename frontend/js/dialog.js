@@ -122,7 +122,8 @@ async function handle(text, lang, forced) {
   earcons.ding();
   const voice = actions.find((a) => a.type === 'set_voice');
   if (voice && !voice.muted) setVoice(false); // unmute first so "i'm back" is heard
-  const id = resp.reply ? say(resp.reply.text, resp.reply.lang) : null;
+  // "okay, i'll be quiet" must finish, so a turn line can't cut it off before the mute
+  const id = resp.reply ? say(resp.reply.text, resp.reply.lang, voice?.muted ? speaker.PRIORITY.URGENT : undefined) : null;
   if (voice?.muted) muteAfter(id);
   for (const a of actions) if (a !== voice) await act(a, resp.reply?.lang || lang);
 }
