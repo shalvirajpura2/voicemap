@@ -1,5 +1,6 @@
 """fastapi app: api routes + the static frontend."""
 import asyncio
+import time
 
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import JSONResponse, Response
@@ -21,6 +22,45 @@ async def _revalidate_frontend(request: Request, call_next):
     if not request.url.path.startswith("/api/"):
         resp.headers.setdefault("Cache-Control", "no-cache")
     return resp
+
+# requests per minute, per person and for everyone together. these are the calls that spend
+# our sarvam / gemini / ola quota, so one tab (or a bot) can't burn it for everybody
+LIMITS = {  # path prefix: (per ip, all ips)
+    "/api/stt": (30, 600), "/api/tts": (60, 1200), "/api/turn": (30, 600),
+    "/api/route": (10, 200), "/api/geocode": (30, 600), "/api/where": (20, 400),
+    "/api/map/style.json": (10, 200), "/api/map/proxy": (600, 20000),
+}
+_hits: dict = {}
+
+
+def _allow(rules, now) -> bool:
+    for key, limit in rules:
+        q = _hits.setdefault(key, [])
+        q[:] = [t for t in q if now - t < 60]
+        if len(q) >= limit:
+            return False
+    for key, _ in rules:  # only count requests that actually go through
+        _hits[key].append(now)
+    return True
+
+
+@app.middleware("http")
+async def _rate_limit(request: Request, call_next):
+    path = request.url.path
+    rule = next(((p, lim) for p, lim in LIMITS.items() if path.startswith(p)), None)
+    if rule:
+        prefix, (per_ip, total) = rule
+        # behind the hosting proxy the real client is the first forwarded address.
+        # shortcut: x-forwarded-for can be faked to dodge the per-ip limit; the all-ips cap still holds
+        ip = request.headers.get("x-forwarded-for", "").split(",")[0].strip() or getattr(request.client, "host", "?")
+        now = time.monotonic()
+        if len(_hits) > 50000:
+            _hits.clear()  # shortcut: crude memory cap, fine for one small instance
+        if not _allow([((prefix, ip), per_ip), ((prefix, "*"), total)], now):
+            return JSONResponse({"error": "slow down", "retry_after_s": 60}, status_code=429,
+                                headers={"Retry-After": "60"})
+    return await call_next(request)
+
 
 OPENFREEMAP_STYLE = "https://tiles.openfreemap.org/styles/dark"
 
